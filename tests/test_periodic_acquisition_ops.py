@@ -270,7 +270,7 @@ class TestPeriodicAcquisitionOpsR404(unittest.TestCase):
             if INBOX_LOCAL_PATH.exists():
                 test_inbox.write_bytes(INBOX_LOCAL_PATH.read_bytes())
             else:
-                test_inbox.write_text(json.dumps({"schemaVersion": 2, "candidates": []}), encoding="utf-8")
+                test_inbox.write_text(json.dumps({"schemaVersion": 1, "candidates": []}), encoding="utf-8")
 
             inbox_hash_before = _calc_sha256(test_inbox)
             out_report = Path(tmpdir) / "acq_report.json"

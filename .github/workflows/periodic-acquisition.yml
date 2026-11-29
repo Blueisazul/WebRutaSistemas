@@ -1,0 +1,247 @@
+name: Unattended Periodic Acquisition & Autopublication (TASK-R6-03)
+
+on:
+  schedule:
+    # Twice weekly: Tuesday and Friday at 11:00 UTC (06:00 AM America/Lima)
+    - cron: "0 11 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Ejecutar en modo simulación (dry-run) sin persistir cambios"
+        type: boolean
+        required: true
+        default: false
+      source:
+        description: "ID de fuente específica autorizada opcional (ej: lever-kavak). Dejar en blanco para todas las fuentes periódicas."
+        type: string
+        required: false
+        default: ""
+      as_of:
+        description: "Fecha civil de corte YYYY-MM-DD (en blanco para fecha actual de Lima)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: periodic-acquisition
+  cancel-in-progress: false
+
+jobs:
+  periodic-acquisition:
+    name: Unattended Acquisition & Autopublication Cycle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm run build:css
+
+      - name: Configure Git Bot Identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Retrieve or Initialize Staging Branch (data-staging)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          mkdir -p data/candidates artifacts
+          REMOTE_URL="https://x-access-token:${GH_TOKEN}@github.com/${REPO_NAME}.git"
+          if git ls-remote --exit-code --heads "$REMOTE_URL" data-staging >/dev/null 2>&1; then
+            echo "Rama remota data-staging encontrada en GitHub. Descargando historial de staging..."
+            git fetch "$REMOTE_URL" data-staging:data-staging
+            if git show data-staging:data/candidates/inbox.json > data/candidates/inbox.json 2>/dev/null; then
+              echo "Bandeja data/candidates/inbox.json obtenida de data-staging."
+            elif git show data-staging:data/candidates/inbox.local.json > data/candidates/inbox.json 2>/dev/null; then
+              echo "Bandeja data/candidates/inbox.local.json obtenida de data-staging (estandarizada a inbox.json)."
+            fi
+            git show data-staging:data/candidates/staging-metadata.json > data/candidates/staging-metadata.json 2>/dev/null || true
+          else
+            echo "Rama data-staging no encontrada en GitHub. Inicializando staging nuevo..."
+          fi
+
+          if [ ! -s data/candidates/inbox.json ]; then
+            echo "Inicializando data/candidates/inbox.json con estructura vacía Schema 1..."
+            echo '{"schemaVersion": 1, "candidates": []}' > data/candidates/inbox.json
+          fi
+
+      - name: Execute Unattended Periodic Acquisition Cycle
+        id: cycle
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          INPUT_SOURCE: ${{ github.event.inputs.source }}
+          INPUT_AS_OF: ${{ github.event.inputs.as_of }}
+        run: |
+          set -euo pipefail
+
+          # 1. Validate INPUT_AS_OF if provided (strict YYYY-MM-DD format)
+          if [ -n "$INPUT_AS_OF" ]; then
+            if ! [[ "$INPUT_AS_OF" =~ ^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]]; then
+              echo "ERROR DE SEGURIDAD/VALIDACIÓN: Parámetro as_of inválido: '$INPUT_AS_OF'. Formato requerido: YYYY-MM-DD" >&2
+              exit 1
+            fi
+          fi
+
+          # 2. Validate INPUT_SOURCE if provided (must match authorized source IDs in registry)
+          if [ -n "$INPUT_SOURCE" ]; then
+            if ! python -c "
+import json, sys
+src = sys.argv[1]
+with open('collector/sources.json', 'r', encoding='utf-8') as f:
+    reg = json.load(f)
+valid_ids = {s['id'] for s in reg.get('sources', [])}
+if src not in valid_ids:
+    sys.exit(1)
+" "$INPUT_SOURCE"; then
+              echo "ERROR DE SEGURIDAD/VALIDACIÓN: Parámetro source no autorizado o no reconocido: '$INPUT_SOURCE'" >&2
+              exit 1
+            fi
+          fi
+
+          # 3. Assemble command arguments safely as an array
+          CMD_ARGS=(
+            scripts/editorial_cli.py periodic-cycle
+            --inbox data/candidates/inbox.json
+            --metadata data/candidates/staging-metadata.json
+          )
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_DRY_RUN" = "true" ]; then
+            CMD_ARGS+=(--dry-run)
+          else
+            CMD_ARGS+=(--apply)
+          fi
+
+          if [ -n "$INPUT_SOURCE" ]; then
+            CMD_ARGS+=(--source "$INPUT_SOURCE")
+          fi
+
+          if [ -n "$INPUT_AS_OF" ]; then
+            CMD_ARGS+=(--as-of "$INPUT_AS_OF")
+          fi
+
+          CMD_ARGS+=(--output-report artifacts/periodic-run-report.json)
+
+          python "${CMD_ARGS[@]}"
+
+      - name: Persist Staging History to data-staging Branch
+        if: github.event_name == 'schedule' || github.event.inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          STAGING_DIR="/tmp/staging-repo"
+          rm -rf "$STAGING_DIR"
+
+          REMOTE_URL="https://x-access-token:${GH_TOKEN}@github.com/${REPO_NAME}.git"
+
+          echo "Verificando existencia remota de data-staging en GitHub..."
+          if git ls-remote --exit-code --heads "$REMOTE_URL" data-staging >/dev/null 2>&1; then
+            echo "Clonando rama existente data-staging directamente desde GitHub..."
+            git clone --branch data-staging --single-branch "$REMOTE_URL" "$STAGING_DIR"
+          else
+            echo "Inicializando rama huérfana data-staging hacia GitHub..."
+            mkdir -p "$STAGING_DIR"
+            (
+              cd "$STAGING_DIR"
+              git init -b data-staging
+              git remote add origin "$REMOTE_URL"
+            )
+          fi
+
+          # Confirm remote origin URL targets the intended GitHub repository
+          ORIGIN_URL="$(git -C "$STAGING_DIR" remote get-url origin)"
+          if ! echo "$ORIGIN_URL" | grep -q "github.com/${REPO_NAME}"; then
+            echo "ERROR CRÍTICO: El remoto de staging no apunta a GitHub (${REPO_NAME})" >&2
+            exit 1
+          fi
+
+          git -C "$STAGING_DIR" config user.name "github-actions[bot]"
+          git -C "$STAGING_DIR" config user.email "github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p "$STAGING_DIR/data/candidates"
+          cp data/candidates/inbox.json "$STAGING_DIR/data/candidates/inbox.json"
+          if [ -f data/candidates/staging-metadata.json ]; then
+            cp data/candidates/staging-metadata.json "$STAGING_DIR/data/candidates/staging-metadata.json"
+          fi
+
+          (
+            cd "$STAGING_DIR"
+            git add -f data/candidates/inbox.json
+            if [ -f data/candidates/staging-metadata.json ]; then
+              git add -f data/candidates/staging-metadata.json
+            fi
+
+            if git status --porcelain | grep -q 'data/candidates'; then
+              git commit -m "chore(staging): persist unattended acquisition run [skip ci]"
+              echo "Empujando cambios de persistencia hacia refs/heads/data-staging en GitHub..."
+              git push origin data-staging
+              echo "Persistencia remota en data-staging actualizada exitosamente en GitHub."
+            else
+              echo "Sin cambios nuevos en staging para persistir."
+            fi
+          )
+          rm -rf "$STAGING_DIR"
+
+      - name: Package Integration Branch and Create Pull Request
+        if: (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Check if canonical files were modified
+          if [ -n "$(git status --porcelain data/opportunities.seed.json data/opportunities.json)" ]; then
+            echo "Oportunidades promovidas al catálogo canónico detectadas. Creando rama de integración..."
+
+            python scripts/build_catalog.py --check
+            python scripts/validate_catalog.py
+
+            BRANCH="integration/autopublish-$(date +%Y%m%d-%H%M%S)"
+            git checkout -b "$BRANCH"
+            git add data/opportunities.seed.json data/opportunities.json
+            git commit -m "feat(catalog): auto-publish verified opportunities [skip ci]"
+            git push origin "$BRANCH"
+
+            PR_TITLE=$(python -c "import json; r = json.load(open('artifacts/periodic-run-report.json')); print(r['pullRequest']['prTitle'] or 'feat(catalog): automated opportunities promotion')")
+            PR_BODY=$(python -c "import json; r = json.load(open('artifacts/periodic-run-report.json')); print(r['pullRequest']['prBody'] or 'Automated catalog promotion')")
+
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "$PR_TITLE" \
+              --body "$PR_BODY"
+
+            echo "Pull Request de integración creado exitosamente hacia main."
+          else
+            echo "Cero oportunidades nuevas promovidas al catálogo canónico. No se requiere Pull Request."
+          fi
+
+      - name: Upload Execution Report Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: periodic-acquisition-reports
+          path: artifacts/
+          retention-days: 14

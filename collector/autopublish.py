@@ -68,6 +68,7 @@ from .evidence import (
     parse_iso_date,
     parse_iso_timestamp,
 )
+from .staging_persistence import save_staging_inbox
 from .policy import find_source, load_source_registry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -859,16 +860,18 @@ def run_autopublication(
 
     # 3. Load inbox candidates
     if not inbox_path.exists():
-        report.errors.append(f"Bandeja de staging no encontrada en '{inbox_path}'.")
-        return report
-
-    try:
-        inbox_data = json.loads(inbox_path.read_text(encoding="utf-8"))
-    except Exception as err:
-        report.errors.append(f"Error cargando bandeja staging: {err}")
-        return report
-
-    candidates = inbox_data.get("candidates") or []
+        if dry_run:
+            candidates = []
+        else:
+            report.errors.append(f"Bandeja de staging no encontrada en '{inbox_path}'.")
+            return report
+    else:
+        try:
+            inbox_data = json.loads(inbox_path.read_text(encoding="utf-8"))
+        except Exception as err:
+            report.errors.append(f"Error cargando bandeja staging: {err}")
+            return report
+        candidates = inbox_data.get("candidates") or []
     report.total_evaluated = len(candidates)
 
     # 4. Evaluate candidates
@@ -898,86 +901,137 @@ def run_autopublication(
             report.eligible_count += 1
         else:
             report.retained_count += 1
+            # TASK-R6-03-E: Operational treatment of retained candidate
+            failed_rules = [r_name for r_name, r_res in eval_res.rules.items() if not r_res.passed]
+            reasons = [r_res.reason for r_name, r_res in eval_res.rules.items() if not r_res.passed and r_res.reason]
+            retention_reason = " | ".join(reasons) if reasons else "Criterios objetivos no alcanzados"
+
+            # Determine terminal vs temporary failure
+            is_terminal = (
+                ("rule_5_deduplication" in failed_rules and any("EXACT_DUPLICATE" in r for r in reasons))
+                or ("rule_1_authorized_source" in failed_rules and any("decision_not_approved" in r for r in reasons))
+                or ("rule_2_secure_apply_url" in failed_rules and any("host" in r.lower() for r in reasons))
+                or ("rule_3_technical_classification" in failed_rules and any("NOT_RELEVANT" in r for r in reasons))
+            )
+
+            prev_op = cand.get("operationalReview") or {}
+            retry_count = int(prev_op.get("retryCount", 0)) + 1
+            max_retries = 5
+
+            if not is_terminal and retry_count >= max_retries:
+                is_terminal = True
+                retention_reason += f" | Excedido límite de reintentos ({max_retries}) sin resolución."
+
+            next_retry = (target_as_of + timedelta(days=3)).isoformat() if not is_terminal else None
+
+            cand["operationalReview"] = {
+                "evaluatedAt": now_iso,
+                "retentionReason": retention_reason,
+                "failedRules": failed_rules,
+                "isTerminal": is_terminal,
+                "retryCount": retry_count,
+                "maxRetries": max_retries,
+                "nextRetryDate": next_retry,
+                "lastEvaluation": "REJECTED_TERMINAL" if is_terminal else "RETAINED_PENDING",
+            }
+
+            if is_terminal:
+                cand["editorialReview"] = {
+                    "status": "rejected",
+                    "reviewer": "Autopublication Engine (TASK-R6-03)",
+                    "reviewedAt": now_iso,
+                    "decisionNote": f"Rechazado automáticamente por condición terminal: {retention_reason}",
+                }
+            elif not cand.get("editorialReview"):
+                cand["editorialReview"] = {
+                    "status": "pending_review",
+                    "reviewer": "Autopublication Engine (TASK-R6-03)",
+                    "reviewedAt": now_iso,
+                    "decisionNote": f"Retenido en revisión automática: {retention_reason}",
+                }
 
     report.evaluations = evaluations
 
-    # 5. Execute promotion if not dry_run
-    if not dry_run and eligible_candidates:
-        to_promote = eligible_candidates[:max_promote] if max_promote else eligible_candidates
-
-        # Determine next OP-XXX ID
-        max_op_num = 0
-        for op in seed_opportunities:
-            op_id = str(op.get("id") or "")
-            if op_id.startswith("OP-"):
-                try:
-                    num = int(op_id.replace("OP-", ""))
-                    if num > max_op_num:
-                        max_op_num = num
-                except ValueError:
-                    pass
-
+    # 5. Execute promotion and staging persistence if not dry_run
+    if not dry_run:
         new_opportunities: list[dict[str, Any]] = []
-        promoted_cand_ids: set[str] = set()
+        if eligible_candidates:
+            to_promote = eligible_candidates[:max_promote] if max_promote else eligible_candidates
 
-        for idx, cand in enumerate(to_promote, start=1):
-            next_num = max_op_num + idx
-            op_id = f"OP-{next_num:03d}"
-            source = find_source(registry, cand["sourceId"]) or {}
-            new_op = convert_candidate_to_opportunity(
-                candidate=cand,
-                opportunity_id=op_id,
-                source=source,
-                as_of=target_as_of,
-                now_iso=now_iso,
-            )
-            new_opportunities.append(new_op)
-            report.promoted_opportunity_ids.append(op_id)
-            promoted_cand_ids.add(cand["candidateId"])
+            # Determine next OP-XXX ID
+            max_op_num = 0
+            for op in seed_opportunities:
+                op_id = str(op.get("id") or "")
+                if op_id.startswith("OP-"):
+                    try:
+                        num = int(op_id.replace("OP-", ""))
+                        if num > max_op_num:
+                            max_op_num = num
+                    except ValueError:
+                        pass
 
-            # Update review status in candidate
-            cand_eval = next((e for e in evaluations if e.candidate_id == cand["candidateId"]), None)
-            cand["editorialReview"] = {
-                "status": "approved_for_catalog",
-                "reviewer": "Autopublication Engine (TASK-R6-01)",
-                "reviewedAt": now_iso,
-                "decisionNote": f"Promovido automáticamente al catálogo canónico como {op_id} tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
-                "ruleEvaluations": {k: v.to_dict() for k, v in cand_eval.rules.items()} if cand_eval else {},
-            }
+            promoted_cand_ids: set[str] = set()
 
-        # Extend seed
-        seed_opportunities.extend(new_opportunities)
-        seed_data["opportunities"] = seed_opportunities
+            for idx, cand in enumerate(to_promote, start=1):
+                next_num = max_op_num + idx
+                op_id = f"OP-{next_num:03d}"
+                source = find_source(registry, cand["sourceId"]) or {}
+                new_op = convert_candidate_to_opportunity(
+                    candidate=cand,
+                    opportunity_id=op_id,
+                    source=source,
+                    as_of=target_as_of,
+                    now_iso=now_iso,
+                )
+                new_opportunities.append(new_op)
+                report.promoted_opportunity_ids.append(op_id)
+                promoted_cand_ids.add(cand["candidateId"])
 
-        # Write seed safely
-        seed_path.write_text(json.dumps(seed_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                # Update review status in candidate
+                cand_eval = next((e for e in evaluations if e.candidate_id == cand["candidateId"]), None)
+                cand["editorialReview"] = {
+                    "status": "approved_for_catalog",
+                    "reviewer": "Autopublication Engine (TASK-R6-01)",
+                    "reviewedAt": now_iso,
+                    "decisionNote": f"Promovido automáticamente al catálogo canónico como {op_id} tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+                    "ruleEvaluations": {k: v.to_dict() for k, v in cand_eval.rules.items()} if cand_eval else {},
+                }
 
-        # Regenerate snapshot safely
-        from scripts.build_catalog import build_payload
-        previous_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8")) if snapshot_path.exists() else {}
-        try:
-            snapshot_payload = build_payload(
-                seed_data,
-                previous_snapshot,
-                now_iso,
-                today=target_as_of,
-            )
-            snapshot_path.write_text(json.dumps(snapshot_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        except Exception:
-            # Fallback for isolated test environments where seed might be minimalist
-            snapshot_payload = {
-                "schemaVersion": seed_data.get("schemaVersion", 2),
-                "generatedAt": now_iso,
-                "verificationTtlDays": seed_data.get("verificationTtlDays", 7),
-                "timezone": "America/Lima",
-                "sourceNote": seed_data.get("sourceNote", "Catálogo curado"),
-                "opportunities": seed_opportunities,
-            }
-            snapshot_path.write_text(json.dumps(snapshot_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            # Extend seed
+            seed_opportunities.extend(new_opportunities)
+            seed_data["opportunities"] = seed_opportunities
 
-        # Update inbox file safely
-        inbox_path.write_text(json.dumps(inbox_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            # Write seed safely
+            seed_path.write_text(json.dumps(seed_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-        report.promoted_count = len(new_opportunities)
+            # Regenerate snapshot safely
+            from scripts.build_catalog import build_payload
+            previous_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8")) if snapshot_path.exists() else {}
+            try:
+                snapshot_payload = build_payload(
+                    seed_data,
+                    previous_snapshot,
+                    now_iso,
+                    today=target_as_of,
+                )
+                snapshot_path.write_text(json.dumps(snapshot_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            except Exception:
+                # Fallback for isolated test environments where seed might be minimalist
+                snapshot_payload = {
+                    "schemaVersion": seed_data.get("schemaVersion", 2),
+                    "generatedAt": now_iso,
+                    "verificationTtlDays": seed_data.get("verificationTtlDays", 7),
+                    "timezone": "America/Lima",
+                    "sourceNote": seed_data.get("sourceNote", "Catálogo curado"),
+                    "opportunities": seed_opportunities,
+                }
+                snapshot_path.write_text(json.dumps(snapshot_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+            report.promoted_count = len(new_opportunities)
+
+        # Update inbox file safely with anti-corruption guards
+        save_staging_inbox(inbox_path, inbox_data, create_backup=True)
+
+    return report
 
     return report

@@ -16,6 +16,7 @@ import html
 import json
 import re
 import ssl
+import time
 import zlib
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
@@ -634,26 +635,55 @@ def fetch_hiringroom_board(
     *,
     request_count: int = 0,
     captured_at: str | None = None,
+    html_fetcher: callable | None = None,
+    delay_seconds: float | None = None,
 ) -> list[dict]:
-    """Fetches HiringRoom board and parses job detail pages."""
+    """Fetches HiringRoom board and parses job detail pages under strict rate limits.
+
+    Enforces R5-03 / Decision 8 operating limits:
+    - minDelayMs: 1500 ms minimum between requests.
+    - Absolute maximum 15 requests per execution (board fetch + detail fetches <= 15).
+    - Fail-closed error handling without infinite retry loops.
+    """
     official_url = source.get("officialUrl") or "https://hiringroom.com/"
-    html_content = _fetch_html(official_url, timeout=15)
+    fetch_fn = html_fetcher or _fetch_html
     captured_at_str = captured_at or _current_timestamp()
 
-    max_reqs = int(source.get("maxRequestsPerRun") or 10)
+    # Request #1: Fetch main board page
+    html_content = fetch_fn(official_url)
+    requests_made = 1
+
+    # Absolute ceiling: max 15 requests per run (board + details)
+    configured_max = int(source.get("maxRequestsPerRun") or 10)
+    max_total_requests = min(15, max(1, configured_max))
+    detail_budget = max(0, max_total_requests - requests_made)
+
+    # Delay configuration: minimum 1500 ms (1.5s) per Decision 8
+    configured_delay_ms = int(source.get("minDelayMs") or 1500)
+    effective_delay_sec = max(1.5, configured_delay_ms / 1000.0) if delay_seconds is None else delay_seconds
 
     # Find unique vacancy links
     v_ids = sorted(list(set(re.findall(r"/jobs/get_vacancy/([a-f0-9]{24})", html_content))))
     if v_ids:
-        job_urls = [urljoin(official_url, f"/jobs/get_vacancy/{vid}") for vid in v_ids][:max_reqs]
+        job_urls = [urljoin(official_url, f"/jobs/get_vacancy/{vid}") for vid in v_ids][:detail_budget]
     else:
         raw_hrefs = sorted(list(set(re.findall(r"href=[\'\"]([^'\"<>]*?/jobs/[a-zA-Z0-9_-]+)[\'\"]", html_content))))
-        job_urls = [urljoin(official_url, h) for h in raw_hrefs if urljoin(official_url, h) != official_url][:max_reqs]
+        job_urls = [urljoin(official_url, h) for h in raw_hrefs if urljoin(official_url, h) != official_url][:detail_budget]
 
     candidates: list[dict] = []
     for href in job_urls:
+        if requests_made >= max_total_requests:
+            break
         try:
-            detail_html = _fetch_html(href, timeout=10)
+            if effective_delay_sec > 0:
+                time.sleep(effective_delay_sec)
+            detail_html = fetch_fn(href)
+        except Exception:
+            requests_made += 1
+            continue
+
+        requests_made += 1
+        try:
             cands = extract_candidates_from_html(
                 source,
                 detail_html,
