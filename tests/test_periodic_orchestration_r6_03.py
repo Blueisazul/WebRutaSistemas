@@ -254,6 +254,17 @@ class TestPeriodicOrchestrationR603(unittest.TestCase):
         # Check timeout
         self.assertIn("timeout-minutes: 30", content)
 
+        # Check hardening: no raw input interpolation in run script
+        self.assertNotIn("python scripts/editorial_cli.py periodic-cycle $APPLY_FLAG", content)
+        self.assertIn("python \"${CMD_ARGS[@]}\"", content)
+        self.assertIn("INPUT_SOURCE: ${{ github.event.inputs.source }}", content)
+        self.assertIn("INPUT_AS_OF: ${{ github.event.inputs.as_of }}", content)
+        self.assertIn("set -euo pipefail", content)
+
+        # Check hardening: remote URL for data-staging directly targets GitHub
+        self.assertIn("REMOTE_URL=\"https://x-access-token:${GH_TOKEN}@github.com/${REPO_NAME}.git\"", content)
+        self.assertIn("git clone --branch data-staging --single-branch \"$REMOTE_URL\" \"$STAGING_DIR\"", content)
+
 
 if __name__ == "__main__":
     unittest.main()
