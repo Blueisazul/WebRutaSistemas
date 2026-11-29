@@ -9,7 +9,8 @@
 - **Rama Base:** `origin/main` (`d008f31d0ae33218f98937fde49c0d6afe5c737f`)
 - **Rama de Integración:** `integration/r6-03-periodic-acquisition`
 - **Fecha de Integración:** 29 de noviembre de 2026
-- **Estado de la Tarea:** `COMPLETED_WITH_LIMITATIONS` (Pull Request abierto hacia `main`, pendiente de revisión humana; la activación del cron en GitHub Actions queda pendiente de la fusión del PR en `main`).
+- **Pull Request Oficial:** [#3 - feat(r6): integrate durable periodic acquisition workflow and staging persistence (TASK-R6-03)](https://github.com/Blueisazul/WebRutaSistemas/pull/3)
+- **Estado de la Tarea:** `COMPLETED_WITH_LIMITATIONS` (Pull Request #3 abierto hacia `main`, pendiente de revisión humana; la activación del cron en GitHub Actions queda pendiente de la fusión del PR en `main`).
 
 ---
 
@@ -116,4 +117,11 @@ Ejecutadas íntegramente dentro de `C:\Users\sant1\Downloads\EmpleoWeb-r6-03-wt`
 
 **`COMPLETED_WITH_LIMITATIONS`**
 
-La rama de integración `integration/r6-03-periodic-acquisition` ha sido preparada, verificada y publicada en GitHub. El Pull Request queda abierto y en espera de revisión humana por el propietario.
+- **Pull Request Generado:** [PR #3 en Blueisazul/WebRutaSistemas](https://github.com/Blueisazul/WebRutaSistemas/pull/3)
+- **Rama Base:** `main`
+- **Rama Head:** `integration/r6-03-periodic-acquisition`
+- **Estado Actual:** Abierto (`open`) para revisión humana.
+- **Acciones Posteriores Requeridas:**
+  1. Revisión de código por el propietario en la interfaz de GitHub.
+  2. Fusión (merge) del PR #3 a `main` por el propietario.
+  3. Tras la fusión a `main`, el workflow programado `.github/workflows/periodic-acquisition.yml` quedará oficialmente registrado y activo en GitHub Actions.
