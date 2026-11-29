@@ -1,4 +1,4240 @@
 {
   "schemaVersion": 1,
-  "candidates": []
+  "candidates": [
+    {
+      "candidateId": "CAND-ositran-convocatorias-029-2026",
+      "sourceId": "ositran-convocatorias",
+      "sourceUrl": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Practicantes Profesionales universitarios de las carreras de Ingeniería de Sistemas, Ingeniería Informática, Ingeniería de Software, Ingeniería de Computación, Ingeniería de Sistemas e Informática, Ingeniería de Sistemas de Información, Ingeniería Mecatrónica para la Jefatura de Tecnologías de la Información de la Gerencia de Administración.",
+        "employer": "OSITRAN",
+        "publisher": "Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN)",
+        "externalReference": "OSITRAN-029-2026",
+        "applyUrl": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Prácticas",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bases oficiales disponibles en documento PDF adjunto."
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases CP_029-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-117 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'ositran-convocatorias' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "ositran-convocatorias",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'oportunidadlaboral.ositran.gob.pe'.",
+            "details": {
+              "applyUrl": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+              "host": "oportunidadlaboral.ositran.gob.pe"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoftware\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "No informado"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 10
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoftware\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-ositran-convocatorias-027-2026",
+      "sourceId": "ositran-convocatorias",
+      "sourceUrl": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Practicante Preprofesional de la carrera universitaria de Ingeniería de Sistemas, Ingeniería de Sistemas y cómputo, Ingeniería de Sistemas e Informática, Ingeniería Informática, Ingeniería de Sistemas Computacionales o Ingeniería de Sistemas de Información para la Jefatura de Contratos Portuarios de la Gerencia de Supervisión y Fiscalización",
+        "employer": "OSITRAN",
+        "publisher": "Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN)",
+        "externalReference": "OSITRAN-027-2026",
+        "applyUrl": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Prácticas",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bases oficiales disponibles en documento PDF adjunto."
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases_CP_027-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso con resultados finales publicados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "ENTRY_OR_JUNIOR",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel formativo o inicial (patrón: \\bpracticante\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "PRE_PROFESSIONAL_INTERNSHIP",
+        "laborRegimeCertainty": "DERIVED_BASES",
+        "laborRegimeExplanation": "Clasificado como Práctica Preprofesional bajo el marco de la Ley N° 28518 para estudiantes de educación superior."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Colisión en el lote evaluado: URL de postulación duplicada con candidato CAND-ositran-convocatorias-029-2026.",
+        "failedRules": [
+          "rule5_deduplication"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-ositran-convocatorias-026-2026",
+      "sourceId": "ositran-convocatorias",
+      "sourceUrl": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Practicante Profesional de la carrera universitaria de Ingeniería de Sistemas, Ingeniería de Sistemas y cómputo, Ingeniería de Sistemas e Informática, Ingeniería Informática, Ingeniería de Sistemas Computacionales o Ingeniería de Sistemas de Información para la Jefatura de Contratos Portuarios de la Gerencia de Supervisión y Fiscalización",
+        "employer": "OSITRAN",
+        "publisher": "Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN)",
+        "externalReference": "OSITRAN-026-2026",
+        "applyUrl": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Prácticas",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bases oficiales disponibles en documento PDF adjunto."
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/convocatoria?nuevo=1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://oportunidadlaboral.ositran.gob.pe/rrhh/Bases Practicas 026-2026.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso con resultados finales publicados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "ENTRY_OR_JUNIOR",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel formativo o inicial (patrón: \\bpracticante\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "PROFESSIONAL_INTERNSHIP",
+        "laborRegimeCertainty": "DERIVED_BASES",
+        "laborRegimeExplanation": "Clasificado como Práctica Profesional bajo el marco de la Ley N° 28518 y Ley N° 31396 para egresados o bachilleres."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Colisión en el lote evaluado: URL de postulación duplicada con candidato CAND-ositran-convocatorias-029-2026.",
+        "failedRules": [
+          "rule5_deduplication"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-185-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista en Desarrollo de Sistemas",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 185-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bachiller Universitario/a en Ingeniería de Sistemas e Informática, Ingeniería de software, Ingeniería de Computación y Sistemas, Ingeniería Informática o Ingeniería de Sistemas"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-185-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollo\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-118-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista en Desarrollo de Sistemas",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 118-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bachiller Universitario/a en Ingeniería de Sistemas e Informática, Ingeniería de software, Ingeniería de Computación y Sistemas, Ingeniería Informática o Ingeniería de Sistemas"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-118-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollo\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-117-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista en Redes",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 117-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bachiller Universitario/a en Ingeniería de Sistemas, Ingeniería electrónica, Ingeniería de Telecomunicaciones, Ingeniería en Computación o Ingeniería Informática"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-117-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bredes(?!\\s*sociales)\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-116-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista en Desarrollo de Sistemas",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 116-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bachilleres Universitarios en Ingeniería de Sistemas e Informática, Ingeniería de software, Ingeniería de Computación y Sistemas, Ingeniería Informática o Ingeniería de Sistemas"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-116-2026-DP--.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollo\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-23-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "CAS 23-2026-DP - Adjuntía para la Descentralización y Desarrollo Socioeconómico",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 23-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "dos (02) Titulados/as en Economía"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-23-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollo\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "CAS",
+        "laborRegimeCertainty": "DERIVED_BASES",
+        "laborRegimeExplanation": "Clasificado como CAS por referencia normativa al D. Leg. 1057 en el título o descripción de la oportunidad."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-21-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "CAS 21-2026-DP - Oficina de Infraestructura y Seguridad Integral",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 21-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Titulado/a en Ingeniería Civil ó Arquitectura"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-21-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bseguridad\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "CAS",
+        "laborRegimeCertainty": "DERIVED_BASES",
+        "laborRegimeExplanation": "Clasificado como CAS por referencia normativa al D. Leg. 1057 en el título o descripción de la oportunidad."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-20-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Especialista en Arquitectura de Software e Interoperabilidad III,",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 20-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Títulado/a Universitario en Ingeniería de Sistemas, Ingeniería de software, Ingeniería en Computación ó Ingeniería Informática"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-20-2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoftware\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-defensoria-del-pueblo-cas-CAS-17-2026-DP",
+      "sourceId": "defensoria-del-pueblo-cas",
+      "sourceUrl": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista de Datos,",
+        "employer": "Defensoría del Pueblo",
+        "publisher": "Defensoría del Pueblo del Perú",
+        "externalReference": "CAS 17-2026-DP",
+        "applyUrl": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+        "publishedAt": "2026-01-15",
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Contratación Administrativa de Servicios (CAS)",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Bachiller Universitario en Economía ó Ingeniería Económica"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://www.defensoria.gob.pe/convocatorias/convocatorias-cas.php",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://www.defensoria.gob.pe/modules/Downloads/transparencia/2026/convoca/CONVOCATORIA-CAS-17--2026-DP.pdf",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "pending_review",
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionNote": "Proceso CAS con actas o resultados en portal oficial."
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdatos\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      },
+      "operationalReview": {
+        "evaluatedAt": "2026-11-29T13:14:02-05:00",
+        "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
+        "failedRules": [
+          "rule6_validity_and_traceability"
+        ],
+        "isTerminal": false,
+        "retryCount": 1,
+        "maxRetries": 5,
+        "nextRetryDate": "2026-12-02",
+        "lastEvaluation": "RETAINED_PENDING"
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-64af48605f965d380ea593a1",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Mesa de Ayuda / Help Desk - Jr.",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-64af48605f965d380ea593a1",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI IT SOLUTIONS PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales&"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-118 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64af48605f965d380ea593a1",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "ENTRY_OR_JUNIOR"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "ENTRY_OR_JUNIOR",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel formativo o inicial (patrón: \\bjr\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-64b69ac46092b4e91dad77ff",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "On-Site Technical Support",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-64b69ac46092b4e91dad77ff",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "🔎Buscamos: Soporte Técnico Mesa de Ayuda: +3 años de experiencia en MAC, Windows, Vmware VPN, Escritorio Re"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-119 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64b69ac46092b4e91dad77ff",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\btechnical support\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\btechnical support\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-64e54adf0825c945afec6688",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Help Desk / Mesa de Ayuda",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-64e54adf0825c945afec6688",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI GROUP PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales de"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-120 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64e54adf0825c945afec6688",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-64f78b9cafb991f0d5d7b8a2",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Soporte Técnico N2",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-64f78b9cafb991f0d5d7b8a2",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Funciones: Brindar soporte técnico de manera presencial a los usuarios de las aplicaciones y de los hardware ("
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-121 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64f78b9cafb991f0d5d7b8a2",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoporte tecnico\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "No informado"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoporte tecnico\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-64ff951be9e801a376b48609",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Mesa de Ayuda / Help Desk - Jr.",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-64ff951be9e801a376b48609",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI IT SOLUTIONS PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales&"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-122 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/64ff951be9e801a376b48609",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "ENTRY_OR_JUNIOR"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "ENTRY_OR_JUNIOR",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel formativo o inicial (patrón: \\bjr\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-650a2a6329fdaaeb9b2cea2f",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Desarrollador.Net",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-650a2a6329fdaaeb9b2cea2f",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Aterrizar, analizar, diseñar, implementar e implantar los requerimientos de la demanda planificada como no planificada&nb"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-123 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/650a2a6329fdaaeb9b2cea2f",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-651d9911c8450a5edc503e88",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Help Desk / Mesa de Ayuda",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-651d9911c8450a5edc503e88",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI GROUP PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales de"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-124 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/651d9911c8450a5edc503e88",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-6557d7a1e37ac98280c5efce",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Help Desk / Mesa de Ayuda",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-6557d7a1e37ac98280c5efce",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI GROUP PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales de"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-125 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557d7a1e37ac98280c5efce",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bhelp desk\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-6557ea71cdab771fa67230fe",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "QA Funcional Jr.",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-6557ea71cdab771fa67230fe",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Miraflores, Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En STEFANINI GROUP PERU SAC., promovemos y garantizamos el respeto y el ejercicio de los derechos laborales de"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-126 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6557ea71cdab771fa67230fe",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bqa\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "ENTRY_OR_JUNIOR"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Miraflores, Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "ENTRY_OR_JUNIOR",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bqa\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel formativo o inicial (patrón: \\bjr\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-stefanini-hiringroom-656f92cc26c837694570e211",
+      "sourceId": "stefanini-hiringroom",
+      "sourceUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Desarrollador Java - Remoto",
+        "employer": "Stefanini IT Solutions Perú S.A.C.",
+        "publisher": "Portal de Empleo Stefanini Perú (HiringRoom)",
+        "externalReference": "STEFANINI-HIRINGROOM-656f92cc26c837694570e211",
+        "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Remoto",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "En Stefanini somos más de 30,000 genios, conectados desde 41 países, co-creando un futuro mejor. ¡Sé&n"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-127 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'stefanini-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "stefanini-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'stefaniniitsolutionsperu.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/656f92cc26c837694570e211",
+              "host": "stefaniniitsolutionsperu.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_REMOTE (Ubicación explícitamente remota con sede o elegibilidad en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_REMOTE",
+              "eligibility_type": "PERU_REMOTE",
+              "location": "Lima, Perú",
+              "mode": "Remoto"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_REMOTE",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b).",
+        "geographyReason": "Ubicación explícitamente remota con sede o elegibilidad en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-canvia-hiringroom-6b049ed1dc729c9e2c4299d4",
+      "sourceId": "canvia-hiringroom",
+      "sourceUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Administrador de sistemas Linux/ Unix",
+        "employer": "Canvia",
+        "publisher": "Portal de Empleo Canvia (HiringRoom)",
+        "externalReference": "CANVIA-HIRINGROOM-6b049ed1dc729c9e2c4299d4",
+        "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¿Qué desafíos tendrás? Atender y resolver incidentes y requerimientos relacionados con sistemas Unix/Linux mediante herramientas de gestión de tickets. Administrar"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-128 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'canvia-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "canvia-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'canvia.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b049ed1dc729c9e2c4299d4",
+              "host": "canvia.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\blinux\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\blinux\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-canvia-hiringroom-6b04bdd9af6d6050ee6ccf23",
+      "sourceId": "canvia-hiringroom",
+      "sourceUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Especialista de Sistemas Aix Linux",
+        "employer": "Canvia",
+        "publisher": "Portal de Empleo Canvia (HiringRoom)",
+        "externalReference": "CANVIA-HIRINGROOM-6b04bdd9af6d6050ee6ccf23",
+        "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¡Reinventa el futuro con Canvia! Si sientes pasión por la tecnología y quieres transformar negocios, esta es tu oportunidad para desarrollarte en una empresa inclusiva, diversa, q"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-129 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'canvia-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "canvia-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'canvia.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b04bdd9af6d6050ee6ccf23",
+              "host": "canvia.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\blinux\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\blinux\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-canvia-hiringroom-6b071869ffba78691cdcf462",
+      "sourceId": "canvia-hiringroom",
+      "sourceUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Administrador de Seguridad Informática",
+        "employer": "Canvia",
+        "publisher": "Portal de Empleo Canvia (HiringRoom)",
+        "externalReference": "CANVIA-HIRINGROOM-6b071869ffba78691cdcf462",
+        "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Presencial",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¿Qué retos tendrás como Administrador de Seguridad de la información? 🛡️ Principales funciones: Operar, monitorear y mantener soluciones de seguridad informát"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-130 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'canvia-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "canvia-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'canvia.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b071869ffba78691cdcf462",
+              "host": "canvia.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bseguridad\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Presencial"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bseguridad\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-canvia-hiringroom-6b09e42a11148e183ddb2e86",
+      "sourceId": "canvia-hiringroom",
+      "sourceUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Operador de sistemas",
+        "employer": "Canvia",
+        "publisher": "Portal de Empleo Canvia (HiringRoom)",
+        "externalReference": "CANVIA-HIRINGROOM-6b09e42a11148e183ddb2e86",
+        "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "🧡 ¡Únete a Canvia y reinventa el futuro con nosotros! 💡 Buscamos: OPERADOR DE SISTEMAS Junior Disponibilidad para trabajar de manera presencial en el Centro de Lima, en horari"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-131 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'canvia-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "canvia-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'canvia.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b09e42a11148e183ddb2e86",
+              "host": "canvia.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "No informado"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-myapps-hiringroom-6aedfa885782670c140945b0",
+      "sourceId": "myapps-hiringroom",
+      "sourceUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Desarrollador(a) Full Stack con IA",
+        "employer": "MyApps Soluciones S.A.C.",
+        "publisher": "Portal de Empleo MyApps (HiringRoom)",
+        "externalReference": "MYAPPS-HIRINGROOM-6aedfa885782670c140945b0",
+        "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "San Isidro, Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Buscamos un(a) Desarrollador(a) Full Stack con experiencia en Inteligencia Artificial Generativa, proactivo(a), analítico(a) y orientado(a) a resultados, con experiencia comprobada en el dise&n"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-132 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'myapps-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "myapps-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'myapps.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6aedfa885782670c140945b0",
+              "host": "myapps.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "San Isidro, Lima, Perú",
+              "mode": "No informado"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-myapps-hiringroom-6b085a4518f368037197a6db",
+      "sourceId": "myapps-hiringroom",
+      "sourceUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "ANALISTA QA SEMI SENIOR",
+        "employer": "MyApps Soluciones S.A.C.",
+        "publisher": "Portal de Empleo MyApps (HiringRoom)",
+        "externalReference": "MYAPPS-HIRINGROOM-6b085a4518f368037197a6db",
+        "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "San Isidro, Lima, Perú",
+        "mode": "No informado",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Buscamos a un(a) Analista QA Semi Senior para el área de TI (Sub Gerencia de Infraestructura y Operaciones TI), proactivo(a), analítico(a), autónomo(a) y orientado(a) a resultados"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-133 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'myapps-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "myapps-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'myapps.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b085a4518f368037197a6db",
+              "host": "myapps.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bqa\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "SENIOR_OR_LEAD"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "San Isidro, Lima, Perú",
+              "mode": "No informado"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "SENIOR_OR_LEAD",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bqa\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-myapps-hiringroom-6b09a0235ad38c05d2f2d1d4",
+      "sourceId": "myapps-hiringroom",
+      "sourceUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista Desarrollador ERP - NetSuite",
+        "employer": "MyApps Soluciones S.A.C.",
+        "publisher": "Portal de Empleo MyApps (HiringRoom)",
+        "externalReference": "MYAPPS-HIRINGROOM-6b09a0235ad38c05d2f2d1d4",
+        "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "San Isidro, Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "Buscamos a un(a) Analista Desarrollador(a) ERP – NetSuite para el área de Finanzas, proactivo(a), analítico(a) y orientado(a) al servicio, con experiencia comprobada en administrac"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-134 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'myapps-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "myapps-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'myapps.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://myapps.hiringroom.com/jobs/get_vacancy/6b09a0235ad38c05d2f2d1d4",
+              "host": "myapps.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "San Isidro, Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-efitec-hiringroom-6a4dc426d1eb96c6d5667008",
+      "sourceId": "efitec-hiringroom",
+      "sourceUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Analista Programador Fullstack Semi Senior (.NET/AWS REMOTO",
+        "employer": "Efitec Corporation S.A.C.",
+        "publisher": "Portal de Empleo Efitec Corporation (HiringRoom)",
+        "externalReference": "EFITEC-HIRINGROOM-6a4dc426d1eb96c6d5667008",
+        "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Remoto",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¿Te apasiona desarrollar soluciones de software de alto impacto y trabajar con tecnologías Microsoft en entornos ágiles? En Efitec estamos buscando un(a) Analista Programador Ful"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-135 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'efitec-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "efitec-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'efitec.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6a4dc426d1eb96c6d5667008",
+              "host": "efitec.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bprogramador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "SENIOR_OR_LEAD"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_REMOTE (Ubicación explícitamente remota con sede o elegibilidad en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_REMOTE",
+              "eligibility_type": "PERU_REMOTE",
+              "location": "Lima, Perú",
+              "mode": "Remoto"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_REMOTE",
+        "experienceTier": "SENIOR_OR_LEAD",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bprogramador\\b).",
+        "geographyReason": "Ubicación explícitamente remota con sede o elegibilidad en Perú.",
+        "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-efitec-hiringroom-6ac022fea173774fc20a503f",
+      "sourceId": "efitec-hiringroom",
+      "sourceUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Desarrollador Fullstack Senior I Frontend & E-Commerce",
+        "employer": "Efitec Corporation S.A.C.",
+        "publisher": "Portal de Empleo Efitec Corporation (HiringRoom)",
+        "externalReference": "EFITEC-HIRINGROOM-6ac022fea173774fc20a503f",
+        "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¿Cuál será tu misión? Asegurar la continuidad mantenimiento y evolución, diseño técnico, desarrollo evolutivo, mantenimiento y soporte de las platafo"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-136 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'efitec-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "efitec-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'efitec.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6ac022fea173774fc20a503f",
+              "host": "efitec.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "SENIOR_OR_LEAD"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "SENIOR_OR_LEAD",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bdesarrollador\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-efitec-hiringroom-6b061ad502f8dbcb78962d4d",
+      "sourceId": "efitec-hiringroom",
+      "sourceUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Especialista de Infraestructura y Redes Senior - HIBRIDO",
+        "employer": "Efitec Corporation S.A.C.",
+        "publisher": "Portal de Empleo Efitec Corporation (HiringRoom)",
+        "externalReference": "EFITEC-HIRINGROOM-6b061ad502f8dbcb78962d4d",
+        "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "🚀 ¡En Efitec estamos buscando Especialista de Infraestructura y Redes 🌐🔐 ¿Te apasiona mantener redes críticas disponibles, seguras y rápidas? ¡Esta oportunid"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-137 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'efitec-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "efitec-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'efitec.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b061ad502f8dbcb78962d4d",
+              "host": "efitec.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\binfraestructura\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "SENIOR_OR_LEAD"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "SENIOR_OR_LEAD",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\binfraestructura\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-efitec-hiringroom-6b0638a76bff669a730ab8fc",
+      "sourceId": "efitec-hiringroom",
+      "sourceUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+      "capturedAt": "2026-11-29T13:12:41-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Especialista Senior BD y Cloud AWS Senior",
+        "employer": "Efitec Corporation S.A.C.",
+        "publisher": "Portal de Empleo Efitec Corporation (HiringRoom)",
+        "externalReference": "EFITEC-HIRINGROOM-6b0638a76bff669a730ab8fc",
+        "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "🚀 ¡Se suma una nueva posición en Efitec! Buscamos Especialista de Infraestructura TI – Senior BD y Cloud AWS ☁️🗄️ Si dominas Oracle, te mueves con soltura en AWS y te g"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+          "observedAt": "2026-11-29T13:12:41-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-11-29T13:14:02-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-138 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'efitec-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "efitec-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'efitec.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://efitec.hiringroom.com/jobs/get_vacancy/6b0638a76bff669a730ab8fc",
+              "host": "efitec.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bcloud\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "SENIOR_OR_LEAD"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-11-29.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-11-29T13:12:41-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "SENIOR_OR_LEAD",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bcloud\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    }
+  ]
 }

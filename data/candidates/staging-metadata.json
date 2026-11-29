@@ -1,5 +1,56 @@
 {
   "schemaVersion": 1,
   "lastCycle": null,
-  "sources": {}
+  "sources": {
+    "ositran-convocatorias": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 10,
+      "filteredIn": 3,
+      "duplicates": 0,
+      "newCandidates": 3
+    },
+    "defensoria-del-pueblo-cas": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 306,
+      "filteredIn": 8,
+      "duplicates": 0,
+      "newCandidates": 8
+    },
+    "stefanini-hiringroom": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 13,
+      "filteredIn": 10,
+      "duplicates": 0,
+      "newCandidates": 10
+    },
+    "canvia-hiringroom": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 5,
+      "filteredIn": 4,
+      "duplicates": 0,
+      "newCandidates": 4
+    },
+    "myapps-hiringroom": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 5,
+      "filteredIn": 3,
+      "duplicates": 0,
+      "newCandidates": 3
+    },
+    "efitec-hiringroom": {
+      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastStatus": "success",
+      "captured": 4,
+      "filteredIn": 4,
+      "duplicates": 0,
+      "newCandidates": 4
+    }
+  },
+  "lastRunAt": "2026-11-29T13:12:41-05:00",
+  "totalRuns": 6
 }
