@@ -22,6 +22,15 @@ from collector.ats_connectors import (  # noqa: E402
     transform_greenhouse_payload,
     transform_lever_payload,
 )
+from collector.assisted_discovery import (  # noqa: E402
+    AUTHORIZED_RADAR_SOURCES,
+    check_radar_duplicates,
+    create_candidate_from_verified_radar,
+    record_radar_discovery,
+    validate_radar_entry,
+    verify_radar_discovery,
+)
+from collector.periodic_orchestrator import execute_periodic_cycle  # noqa: E402
 from collector.dedup import (  # noqa: E402
     EXACT_DUPLICATE,
     IDENTIFIER_COLLISION,
@@ -57,6 +66,8 @@ PROTECTED_PATHS = {
     SNAPSHOT_CATALOG_PATH.resolve(),
     SOURCES_REGISTRY_PATH.resolve(),
 }
+
+DEFAULT_RADAR_INBOX = ROOT / "data" / "candidates" / "radar_discovery.local.json"
 
 LIMA_TIMEZONE = timezone(timedelta(hours=-5))
 
@@ -1023,6 +1034,370 @@ def handle_autopublish(args: argparse.Namespace) -> int:
 
 
 # =============================================================================
+# Command: radar-record (TASK-R5-04-02 Assisted Discovery Pilot)
+# =============================================================================
+
+def handle_radar_record(args: argparse.Namespace) -> int:
+    output_path = Path(args.output) if args.output else DEFAULT_RADAR_INBOX
+    _assert_not_canonical(output_path, "radar-record")
+
+    radar_payload = {"schemaVersion": 1, "radarEntries": []}
+    if output_path.exists():
+        data, err = _load_json_file(output_path)
+        if err:
+            print(f"ERROR OPERATIVO: {err}", file=sys.stderr)
+            return EXIT_OPERATIONAL_ERROR
+        if isinstance(data, dict) and isinstance(data.get("radarEntries"), list):
+            radar_payload = data
+
+    try:
+        new_entry = record_radar_discovery(
+            radar_source=args.source,
+            secondary_url=args.url,
+            process_code=args.code,
+            entity=args.entity,
+            short_title=args.title,
+            official_url=args.official_url,
+            notes=args.notes,
+        )
+    except Exception as err:
+        print(f"ERROR DE VALIDACIÓN DE RADAR: {err}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+
+    # Check for existing duplicate by radarId or secondaryUrl
+    existing_idx = None
+    for idx, item in enumerate(radar_payload["radarEntries"]):
+        if item.get("radarId") == new_entry["radarId"] or (
+            item.get("secondaryUrl", "").strip().casefold() == new_entry["secondaryUrl"].casefold()
+        ):
+            existing_idx = idx
+            break
+
+    if existing_idx is not None:
+        radar_payload["radarEntries"][existing_idx] = new_entry
+        action_msg = "Actualizado registro existente"
+    else:
+        radar_payload["radarEntries"].append(new_entry)
+        action_msg = "Registrada nueva detección de radar"
+
+    _atomic_write_json(output_path, radar_payload)
+
+    if args.json_report:
+        report = {
+            "operation": "radar-record",
+            "action": action_msg,
+            "radarId": new_entry["radarId"],
+            "radarSource": new_entry["radarSource"],
+            "secondaryUrl": new_entry["secondaryUrl"],
+            "outputPath": str(output_path),
+            "totalEntries": len(radar_payload["radarEntries"]),
+            "entry": new_entry,
+        }
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return EXIT_OK
+
+    print(f"=== PILOTO DE DESCUBRIMIENTO ASISTIDO: REGISTRO DE RADAR ===")
+    print(f"Acción: {action_msg}")
+    print(f"ID de Radar: {new_entry['radarId']}")
+    print(f"Fuente secundaria: {new_entry['radarSource']}")
+    print(f"URL secundaria: {new_entry['secondaryUrl']}")
+    print(f"Entidad detectada: {new_entry['entity'] or '(No informada)'}")
+    print(f"Código de proceso: {new_entry['processCode'] or '(No informado)'}")
+    print(f"Título breve: {new_entry['shortTitle'] or '(No informado)'}")
+    print(f"URL oficial preliminar: {new_entry['officialUrl'] or '(Pendiente)'}")
+    print(f"Estado de verificación: {new_entry['verificationStatus']} (No verificado; requiere comprobación oficial)")
+    print(f"Archivo de radar: {output_path} (Total: {len(radar_payload['radarEntries'])} entradas)")
+    return EXIT_OK
+
+
+# =============================================================================
+# Command: radar-verify (TASK-R5-04-02 Assisted Discovery Pilot)
+# =============================================================================
+
+def handle_radar_verify(args: argparse.Namespace) -> int:
+    input_path = Path(args.input) if args.input else DEFAULT_RADAR_INBOX
+    output_path = Path(args.output) if args.output else input_path
+    _assert_not_canonical(output_path, "radar-verify")
+
+    data, err = _load_json_file(input_path)
+    if err:
+        print(f"ERROR OPERATIVO: {err}", file=sys.stderr)
+        return EXIT_OPERATIONAL_ERROR
+
+    if not isinstance(data, dict) or not isinstance(data.get("radarEntries"), list):
+        print(f"ERROR OPERATIVO: '{input_path}' no contiene un objeto con lista 'radarEntries'", file=sys.stderr)
+        return EXIT_OPERATIONAL_ERROR
+
+    entries = data["radarEntries"]
+    target_entry = None
+    target_idx = None
+    for idx, e in enumerate(entries):
+        if e.get("radarId") == args.id:
+            target_entry = e
+            target_idx = idx
+            break
+
+    if target_entry is None:
+        print(f"ERROR OPERATIVO: No se encontró la entrada de radar con ID '{args.id}' en '{input_path}'", file=sys.stderr)
+        return EXIT_OPERATIONAL_ERROR
+
+    evidence = None
+    if args.status == "verified_official":
+        if not args.official_url:
+            print("ERROR DE VALIDACIÓN: La verificación oficial requiere '--official-url'", file=sys.stderr)
+            return EXIT_DATA_ERROR
+        evidence = {
+            "title": args.evidence_title or target_entry.get("shortTitle"),
+            "employer": args.evidence_employer or target_entry.get("entity"),
+            "publisher": args.evidence_employer or target_entry.get("entity"),
+            "applyUrl": args.evidence_apply_url or args.official_url,
+            "deadline": args.evidence_deadline,
+            "publishedAt": args.evidence_published_at,
+            "location": args.evidence_location or "Perú",
+            "salary": args.evidence_salary,
+            "requirements": args.evidence_requirements,
+            "laborRegime": args.evidence_regime,
+        }
+
+    try:
+        updated_entry = verify_radar_discovery(
+            target_entry,
+            status=args.status,
+            official_url=args.official_url or target_entry.get("officialUrl") or "",
+            notes=args.notes,
+            official_evidence=evidence,
+        )
+    except Exception as err:
+        print(f"ERROR DE VERIFICACIÓN: {err}", file=sys.stderr)
+        return EXIT_DATA_ERROR
+
+    entries[target_idx] = updated_entry
+    _atomic_write_json(output_path, data)
+
+    if args.json_report:
+        report = {
+            "operation": "radar-verify",
+            "radarId": updated_entry["radarId"],
+            "verificationStatus": updated_entry["verificationStatus"],
+            "officialUrl": updated_entry["officialUrl"],
+            "verifiedAt": updated_entry["verifiedAt"],
+            "outputPath": str(output_path),
+            "entry": updated_entry,
+        }
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return EXIT_OK
+
+    print(f"=== PILOTO DE DESCUBRIMIENTO ASISTIDO: VERIFICACIÓN OFICIAL ===")
+    print(f"ID de Radar: {updated_entry['radarId']}")
+    print(f"Nuevo estado: {updated_entry['verificationStatus']}")
+    print(f"URL oficial primaria: {updated_entry['officialUrl']}")
+    print(f"Fecha de verificación: {updated_entry['verifiedAt']}")
+    print(f"Notas de revisión: {updated_entry['verificationNotes'] or '(Sin notas)'}")
+    if updated_entry.get("officialEvidence"):
+        ev = updated_entry["officialEvidence"]
+        print(f"Evidencia oficial confirmada:")
+        print(f"  Puesto: {ev.get('title')}")
+        print(f"  Entidad: {ev.get('employer')}")
+        print(f"  Canal de postulación: {ev.get('applyUrl')}")
+        if ev.get("deadline"):
+            print(f"  Fecha límite: {ev.get('deadline')}")
+    print(f"Archivo actualizado: {output_path}")
+    return EXIT_OK
+
+
+# =============================================================================
+# Command: radar-promote (TASK-R5-04-02 Assisted Discovery Pilot)
+# =============================================================================
+
+def handle_radar_promote(args: argparse.Namespace) -> int:
+    input_path = Path(args.input) if args.input else DEFAULT_RADAR_INBOX
+    inbox_path = Path(args.inbox) if args.inbox else DEFAULT_INBOX
+    _assert_not_canonical(inbox_path, "radar-promote")
+
+    data, err = _load_json_file(input_path)
+    if err:
+        print(f"ERROR OPERATIVO: {err}", file=sys.stderr)
+        return EXIT_OPERATIONAL_ERROR
+
+    entries = data.get("radarEntries", []) if isinstance(data, dict) else []
+    verified_entries = [e for e in entries if e.get("verificationStatus") == "verified_official"]
+
+    if not verified_entries:
+        msg = "No se encontraron entradas con estado 'verified_official' para promover. Prohibido promover entradas no verificadas."
+        if args.json_report:
+            print(json.dumps({"operation": "radar-promote", "promotedCount": 0, "message": msg, "candidates": []}, indent=2, ensure_ascii=False))
+            return EXIT_OK
+        print(f"AVISO: {msg}")
+        return EXIT_OK
+
+    # Generate Candidate Schema 2 records
+    new_candidates = []
+    source_id = args.source_id or "gobpe-indecopi-convocatorias"
+    for e in verified_entries:
+        try:
+            cand = create_candidate_from_verified_radar(e, source_id=source_id)
+            new_candidates.append(cand)
+        except Exception as err:
+            print(f"ADVERTENCIA: No se pudo convertir entrada {e.get('radarId')}: {err}", file=sys.stderr)
+
+    # Check collisions and duplicates
+    existing_inbox_cands = []
+    if inbox_path.exists():
+        inbox_data, _ = _load_json_file(inbox_path)
+        if isinstance(inbox_data, dict) and isinstance(inbox_data.get("candidates"), list):
+            existing_inbox_cands = inbox_data["candidates"]
+
+    seed_opps = []
+    seed_path = Path(args.seed) if args.seed else SEED_CATALOG_PATH
+    if seed_path.exists():
+        seed_opps = load_seed_opportunities(seed_path)
+
+    dedup_report = deduplicate_candidates(new_candidates, inbox_candidates=existing_inbox_cands, seed_opportunities=seed_opps)
+
+    from urllib.parse import urlparse
+    source_reg = load_source_registry()
+    src_obj = find_source(source_reg, source_id)
+    allowed_hosts = set(src_obj.get("allowedHosts", [])) if src_obj else set()
+
+    # Filter out exact duplicates or collisions
+    promotable_candidates = []
+    collisions_found = []
+    for cand in new_candidates:
+        cand_id = cand["candidateId"]
+        cand_url = cand.get("sourceUrl", "")
+        cand_host = urlparse(cand_url).hostname or ""
+        if allowed_hosts and cand_host.lower() not in [h.lower() for h in allowed_hosts]:
+            class SourceHostCollision:
+                reason = f"Host '{cand_host}' no está permitido para la fuente '{source_id}' en sources.json"
+            collisions_found.append((cand_id, [SourceHostCollision()]))
+            continue
+
+        colls = [c for c in dedup_report.collisions if c.candidate_id == cand_id]
+        if any(c.duplicate_type in (EXACT_DUPLICATE, IDENTIFIER_COLLISION) for c in colls):
+            collisions_found.append((cand_id, colls))
+        else:
+            promotable_candidates.append(cand)
+
+    if not args.dry_run and promotable_candidates:
+        inbox_payload = {"schemaVersion": 1, "candidates": existing_inbox_cands}
+        # Append promotable
+        existing_ids = {c["candidateId"] for c in existing_inbox_cands}
+        for c in promotable_candidates:
+            if c["candidateId"] not in existing_ids:
+                inbox_payload["candidates"].append(c)
+                existing_ids.add(c["candidateId"])
+        _atomic_write_json(inbox_path, inbox_payload)
+
+    if args.json_report:
+        rep = {
+            "operation": "radar-promote",
+            "dryRun": args.dry_run,
+            "totalVerifiedEvaluated": len(verified_entries),
+            "promotableCount": len(promotable_candidates),
+            "collisionsCount": len(collisions_found),
+            "targetInbox": str(inbox_path),
+            "candidates": promotable_candidates,
+            "collisions": [
+                {"candidateId": cid, "reasons": [c.reason for c in clist]}
+                for cid, clist in collisions_found
+            ],
+        }
+        print(json.dumps(rep, indent=2, ensure_ascii=False))
+        return EXIT_OK
+
+    mode_label = "DRY-RUN (Simulación)" if args.dry_run else "APLICACIÓN REAL (Escritura en staging)"
+    print(f"=== PILOTO DE DESCUBRIMIENTO ASISTIDO: PROMOCIÓN A STAGING ===")
+    print(f"Modo: {mode_label}")
+    print(f"Entradas verificadas evaluadas: {len(verified_entries)}")
+    print(f"Candidatos aptos para staging: {len(promotable_candidates)}")
+    print(f"Colisiones o duplicados descartados: {len(collisions_found)}")
+    for cid, clist in collisions_found:
+        print(f"  - Colisión {cid}: {'; '.join(c.reason for c in clist)}")
+    for c in promotable_candidates:
+        print(f"  + Apto: {c['candidateId']} — {c['proposed']['employer']}: {c['proposed']['title']}")
+    print(f"Bandeja de staging de destino: {inbox_path}")
+    if args.dry_run:
+        print(f"Catálogo canónico y bandeja de staging INTACTOS (Modo dry-run activo).")
+    else:
+        print(f"Bandeja de staging actualizada con {len(promotable_candidates)} nuevos candidatos.")
+    return EXIT_OK
+
+
+# =============================================================================
+# Command: periodic-cycle (TASK-R6-03 Unattended Periodic Acquisition & Autopublish)
+# =============================================================================
+
+def handle_periodic_cycle(args: argparse.Namespace) -> int:
+    inbox_path = Path(args.inbox) if args.inbox else DEFAULT_INBOX
+    seed_path = Path(args.seed) if args.seed else SEED_CATALOG_PATH
+    snapshot_path = Path(args.snapshot) if args.snapshot else SNAPSHOT_CATALOG_PATH
+    meta_path = Path(args.metadata) if args.metadata else (inbox_path.parent / "staging-metadata.json")
+    fixtures_dir = Path(args.fixtures_dir) if args.fixtures_dir else None
+
+    as_of = None
+    if args.as_of:
+        try:
+            as_of = date.fromisoformat(args.as_of)
+        except ValueError:
+            print(f"ERROR: Formato de fecha inválido para --as-of: '{args.as_of}'. Use YYYY-MM-DD.", file=sys.stderr)
+            return EXIT_DATA_ERROR
+
+    source_ids = [s.strip() for s in args.source.split(",")] if args.source else None
+    dry_run = args.dry_run
+
+    report = execute_periodic_cycle(
+        inbox_path=inbox_path,
+        seed_path=seed_path,
+        snapshot_path=snapshot_path,
+        metadata_path=meta_path,
+        fixtures_dir=fixtures_dir,
+        as_of=as_of,
+        dry_run=dry_run,
+        source_ids=source_ids,
+        max_promote=args.max_promote,
+    )
+
+    if args.output_report:
+        out_p = Path(args.output_report)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(report.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if args.json_report:
+        print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+        return EXIT_OK if not report.errors else EXIT_OPERATIONAL_ERROR
+
+    print("=== CICLO DESATENDIDO DE ADQUISICIÓN Y AUTOPUBLICACIÓN (TASK-R6-03) ===")
+    print(f"Timestamp: {report.timestamp} | As-of: {report.as_of}")
+    print(f"Modo: {'SIMULACIÓN (dry-run, no altera archivos)' if report.dry_run else 'APLICACIÓN REAL (staging y catálogo actualizados)'}")
+    print(f"\n--- Métricas de Adquisición ---")
+    print(f"  Fuentes evaluadas: {report.sources_evaluated} ({report.sources_succeeded} exitosas, {report.sources_failed} fallidas)")
+    print(f"  Candidatos capturados: {report.total_captured}")
+    print(f"  Filtrados al perfil: {report.total_filtered}")
+    print(f"  Descartados por perfil: {report.total_discarded}")
+    print(f"  Duplicados preexistentes: {report.total_duplicates}")
+    print(f"  Nuevos incorporados a staging: {report.total_new_staged}")
+    print(f"\n--- Métricas de Autopublicación ---")
+    print(f"  Candidatos evaluados: {report.total_evaluated_autopublish}")
+    print(f"  Promovidos al catálogo: {report.total_promoted_canonical}")
+    print(f"  Retenidos en staging: {report.total_retained_staging}")
+    if report.promoted_opportunity_ids:
+        print(f"  IDs promovidos: {', '.join(report.promoted_opportunity_ids)}")
+    print(f"\n--- Integración y Pull Request ---")
+    print(f"  Elegible para PR: {'SÍ' if report.pr_eligible else 'NO (0 vacantes nuevas promovidas)'}")
+    if report.integration_branch:
+        print(f"  Rama de integración: {report.integration_branch}")
+        print(f"  Título de PR: {report.pr_title}")
+
+    if report.errors:
+        print(f"\n--- ERRORES ({len(report.errors)}) ---", file=sys.stderr)
+        for err in report.errors:
+            print(f"  - {err}", file=sys.stderr)
+        return EXIT_OPERATIONAL_ERROR
+
+    return EXIT_OK
+
+
+# =============================================================================
 # CLI Entry Point
 # =============================================================================
 
@@ -1125,6 +1500,62 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--output", help="Ruta de archivo para guardar el informe de autopublicación en JSON")
     p_pub.add_argument("--json-report", action="store_true", help="Emite el informe completo en formato JSON por stdout")
 
+    # Subcommand: radar-record (TASK-R5-04-02 Assisted Discovery Pilot)
+    p_rad_rec = subparsers.add_parser("radar-record", help="Registra una detección de radar de fuente secundaria autorizada (postulate.pe o laboral.pe)")
+    p_rad_rec.add_argument("--source", required=True, choices=["postulate.pe", "laboral.pe"], help="Portal secundario autorizado de origen")
+    p_rad_rec.add_argument("--url", required=True, help="URL HTTPS de la publicación en el portal secundario")
+    p_rad_rec.add_argument("--code", help="Código o identificador de la convocatoria / proceso")
+    p_rad_rec.add_argument("--entity", help="Nombre de la entidad convocante identificada")
+    p_rad_rec.add_argument("--title", help="Título breve de referencia para identificación interna")
+    p_rad_rec.add_argument("--official-url", help="URL directa a la fuente oficial primaria si está disponible")
+    p_rad_rec.add_argument("--notes", help="Notas de observación del operador humano")
+    p_rad_rec.add_argument("--output", help=f"Ruta de archivo JSON de radar (por defecto {DEFAULT_RADAR_INBOX})")
+    p_rad_rec.add_argument("--json-report", action="store_true", help="Emite el resultado en formato JSON por stdout")
+
+    # Subcommand: radar-verify (TASK-R5-04-02 Assisted Discovery Pilot)
+    p_rad_ver = subparsers.add_parser("radar-verify", help="Registra la verificación en la fuente oficial primaria de una entrada de radar")
+    p_rad_ver.add_argument("--id", required=True, help="Identificador de la entrada de radar (ej. RADAR-POSTULATE-...)")
+    p_rad_ver.add_argument("--status", required=True, choices=["verified_official", "rejected_unreachable", "rejected_expired", "rejected_not_found", "rejected_out_of_scope"], help="Resultado de la verificación en la fuente oficial")
+    p_rad_ver.add_argument("--official-url", help="URL HTTPS oficial primaria confirmada (obligatoria para verified_official)")
+    p_rad_ver.add_argument("--evidence-title", help="Título del puesto confirmado en la fuente oficial")
+    p_rad_ver.add_argument("--evidence-employer", help="Entidad convocante confirmada en la fuente oficial")
+    p_rad_ver.add_argument("--evidence-apply-url", help="Canal oficial de postulación o bases")
+    p_rad_ver.add_argument("--evidence-deadline", help="Fecha límite de postulación confirmada (YYYY-MM-DD)")
+    p_rad_ver.add_argument("--evidence-published-at", help="Fecha de publicación oficial (YYYY-MM-DD)")
+    p_rad_ver.add_argument("--evidence-location", help="Ubicación geográfica confirmada")
+    p_rad_ver.add_argument("--evidence-salary", help="Remuneración confirmada")
+    p_rad_ver.add_argument("--evidence-requirements", help="Resumen breve de requisitos oficiales")
+    p_rad_ver.add_argument("--evidence-regime", help="Régimen laboral oficial (CAS, 728, Formativo)")
+    p_rad_ver.add_argument("--notes", help="Notas de verificación del operador")
+    p_rad_ver.add_argument("--input", help=f"Ruta de archivo JSON de radar (por defecto {DEFAULT_RADAR_INBOX})")
+    p_rad_ver.add_argument("--output", help="Ruta de destino para guardar (por defecto sobrescribe input)")
+    p_rad_ver.add_argument("--json-report", action="store_true", help="Emite el resultado en formato JSON por stdout")
+
+    # Subcommand: radar-promote (TASK-R5-04-02 Assisted Discovery Pilot)
+    p_rad_pro = subparsers.add_parser("radar-promote", help="Convierte entradas verificadas de radar en candidatos Candidate Schema 2 para staging")
+    p_rad_pro.add_argument("--input", help=f"Ruta de archivo JSON de radar de origen (por defecto {DEFAULT_RADAR_INBOX})")
+    p_rad_pro.add_argument("--inbox", default=str(DEFAULT_INBOX), help="Bandeja de staging de destino")
+    p_rad_pro.add_argument("--source-id", default="gobpe-indecopi-convocatorias", help="Identificador de la fuente oficial en sources.json")
+    p_rad_pro.add_argument("--seed", default=str(SEED_CATALOG_PATH), help="Ruta a semilla canónica para deduplicación")
+    p_rad_pro.add_argument("--apply", dest="dry_run", action="store_false", default=True, help="Aplica la escritura en la bandeja de staging (por defecto dry-run)")
+    p_rad_pro.add_argument("--dry-run", dest="dry_run", action="store_true", default=True, help="Modo simulación sin escribir en la bandeja (por defecto)")
+    p_rad_pro.add_argument("--json-report", action="store_true", help="Emite el informe completo en formato JSON por stdout")
+
+    # Subcommand: periodic-cycle (TASK-R6-03 Unattended Periodic Acquisition & Autopublication)
+    p_per = subparsers.add_parser("periodic-cycle", help="Ejecuta el ciclo desatendido completo de adquisición, evaluación de autopublicación y persistencia")
+    p_per.add_argument("--inbox", help=f"Ruta a la bandeja de staging (por defecto {DEFAULT_INBOX})")
+    p_per.add_argument("--seed", help=f"Ruta al catálogo canónico seed (por defecto {SEED_CATALOG_PATH})")
+    p_per.add_argument("--snapshot", help=f"Ruta al snapshot público canónico (por defecto {SNAPSHOT_CATALOG_PATH})")
+    p_per.add_argument("--metadata", help="Ruta opcional a staging-metadata.json")
+    p_per.add_argument("--source", help="ID o lista de IDs de fuentes específicas separadas por coma")
+    p_per.add_argument("--fixtures-dir", help="Directorio con fixtures locales para pruebas deterministas offline")
+    p_per.add_argument("--as-of", help="Fecha civil de corte YYYY-MM-DD")
+    p_per.add_argument("--apply", dest="dry_run", action="store_false", default=True, help="Aplica escrituras reales en staging y catálogo (por defecto dry-run)")
+    p_per.add_argument("--dry-run", dest="dry_run", action="store_true", default=True, help="Modo simulación sin escribir en catálogo ni bandeja (por defecto)")
+    p_per.add_argument("--max-promote", type=int, help="Límite máximo de candidatos a promover en esta corrida")
+    p_per.add_argument("--output-report", help="Ruta de archivo para guardar el informe del ciclo en formato JSON")
+    p_per.add_argument("--json-report", action="store_true", help="Emite el informe completo en formato JSON por stdout")
+
     return parser
 
 
@@ -1149,6 +1580,10 @@ def main(argv: list[str] | None = None) -> int:
         "acquire": handle_acquire,
         "revalidate": handle_revalidate,
         "autopublish": handle_autopublish,
+        "radar-record": handle_radar_record,
+        "radar-verify": handle_radar_verify,
+        "radar-promote": handle_radar_promote,
+        "periodic-cycle": handle_periodic_cycle,
     }
 
     handler = handlers.get(args.command)

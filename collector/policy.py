@@ -95,3 +95,49 @@ def public_record_from_posting(source: dict, posting: dict, captured_at: str) ->
         "publicationStatus": "unknown",
         "fullDescription": None,
     }
+
+
+def is_periodic_acquisition_eligible(source: dict | None) -> tuple[bool, str]:
+    """Determines whether a source is authorized for unattended periodic/scheduled acquisition.
+
+    Strictly enforces TASK-R6-03-D:
+    - enabled: True
+    - decision: "approved"
+    - automatedAccessStatus: "approved"
+    - Decision 6: gobpe-indecopi-convocatorias is ON-DEMAND only (excluded from periodic CI/CD)
+    - Decision 7: postulate.pe and secondary discovery radars are manual review only
+    - Non-withdrawn connectors in FETCH_CONNECTORS
+    """
+    if source is None:
+        return False, "source_not_found"
+    if not source.get("enabled"):
+        return False, "source_disabled"
+    if source.get("decision") != "approved":
+        return False, "decision_not_approved"
+    if source.get("automatedAccessStatus") != "approved":
+        return False, "automated_access_not_approved"
+
+    source_id = source.get("id", "")
+    if source_id == "gobpe-indecopi-convocatorias" or source.get("operationMode") == "on_demand":
+        return False, "on_demand_only_decision_6"
+    if source.get("kind") == "secondary_discovery_radar" or "radar" in source_id:
+        return False, "manual_radar_only"
+    if source.get("connector") not in FETCH_CONNECTORS or source.get("connector") == "manual-review":
+        return False, "connector_not_supported_or_manual"
+    if source.get("termsReview") not in APPROVED_TERMS:
+        return False, "terms_not_approved"
+    if source.get("rightsReview") not in APPROVED_RIGHTS:
+        return False, "rights_not_approved"
+
+    return True, "periodic_acquisition_approved"
+
+
+def get_periodic_sources(registry: dict) -> list[dict]:
+    """Returns list of sources approved for periodic automated acquisition."""
+    eligible = []
+    for s in registry.get("sources", []):
+        is_ok, _ = is_periodic_acquisition_eligible(s)
+        if is_ok:
+            eligible.append(s)
+    return eligible
+

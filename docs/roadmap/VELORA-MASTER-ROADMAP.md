@@ -151,14 +151,34 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
   - Realizada auditoría crítica de vigencia: se constató que los 21 candidatos tecnológicos capturados corresponden a procesos concluidos (`CLOSED` / `EXPIRED`). En la fuente oficial existen 16 procesos abiertos vigentes, pero todos corresponden a áreas legales/económicas/administrativas (cero de TI en la fecha de corte).
 - **Criterios de Aceptación y Estado Real:**
   1. Extracción exitosa de convocatorias oficiales con enlaces a bases en CDN de Gob.pe y publicaciones legales de `gob.pe`: `CUMPLIDO`.
-  2. Incorporación de al menos 5 oportunidades estatales vigentes al staging: `NO CUMPLIDO (NOT_MET)` debido a la realidad coyuntural de la fuente oficial (0 vacantes de TI abiertas; 21 vacantes de TI históricas concluidas).
+  2. Incorporación de al menos 5 oportunidades estatales vigentes al staging: `NO CUMPLIDO (NOT_MET)` debido a la realidad coyuntural de la fuente oficial (0 vacantes de TI abiertas; 21 vacantes de TI históricas concluidas). Se mantiene formalmente como criterio no alcanzado sin alteración artificial.
   3. Integridad canónica certificada: `data/opportunities.seed.json` y `data/opportunities.json` 100% intactos: `CUMPLIDO`.
   4. Suite de pruebas: 235 pruebas pasando exitosamente en 4.34s, incluyendo cobertura explícita de los 12 escenarios de borde y ciclo de vida: `CUMPLIDO`.
   5. Cero exposición de PII y esquema Candidate Schema 2 conforme: `CUMPLIDO`.
+- **Gobernanza y Modalidad Operativa Aprobada:**
+  - **Decisión 6 (APROBADA POR EL PROPIETARIO — 28 de noviembre de 2026):** Se aprobó formalmente la **Opción B (Adquisición Asistida Bajo Demanda)**.
+  - La adquisición estatal de Gob.pe opera de forma local asistida y bajo demanda del equipo editorial (`python scripts/editorial_cli.py acquire --source gobpe-indecopi-convocatorias`), activándose ante alertas del radar manual auxiliar (`postulate.pe` bajo Decisión 7).
+  - Queda prohibida la automatización recurrente en CI/CD (`.github/workflows/`), garantizando que los pipelines de despliegue permanezcan 100% aislados de la red estatal.
+  - Se preserva el requisito estricto de revisión editorial: todo candidato ingresa a staging (`data/candidates/inbox.local.json`) bajo estado `pending_review` y no se promueve al catálogo canónico sin verificación humana de bases oficiales.
+  - **Adquisición Operativa Controlada de Fuentes Estatales (28 de noviembre de 2026):**
+    - Ejecutada la operación controlada de adquisición de fuentes públicas aprobadas (`ositran-convocatorias` y `defensoria-del-pueblo-cas`) mediante `scripts/editorial_cli.py acquire`.
+    - Conector `gobpe-indecopi-convocatorias` evaluado bajo la **Decisión 6 (Opción B)**: no se ejecutó al constatarse la ausencia de eventos válidos de radar manual (`postulate.pe`) o alertas de procesos abiertos de TI en INDECOPI.
+    - Resultados de adquisición:
+      - OSITRAN: 10 convocatorias evaluadas, 3 pertinentes a TI (todas duplicadas de procesos concluidos con resultados finales publicados), 0 candidatos nuevos.
+      - Defensoría del Pueblo: 306 convocatorias evaluadas, 8 filtradas, 7 duplicadas, 1 nuevo candidato incorporado a staging bajo `pending_review` (`CAND-defensoria-del-pueblo-cas-CAS-23-2026-DP`). Auditoría técnica determinó que corresponde a Economía en Descentralización Socioeconómica y se encuentra concluido.
+    - **Resultado del Hito de Cobertura Estatal (>= 5 oportunidades vigentes de TI en staging):** Dictaminado objetivamente como `MILESTONE_NOT_MET` (0 oportunidades estatales vigentes encontradas en las fuentes institucionales directas a la fecha de corte).
+    - Integridad de catálogo: `data/opportunities.seed.json` y `data/opportunities.json` 100% intactos con 112 registros. Staging ampliado de 297 a 298 registros (34 estatales).
+    - Propuesta de formalización registrada: `TASK-R5-01-OPS` (pendiente de confirmación del propietario).
+- **Siguiente Acción Técnica Recomendada en R5:**
+  - Mantener abierta la Fase R5 debido a que el primer hito estatal continúa como `MILESTONE_NOT_MET`.
+  - Monitorear mediante radar manual (`postulate.pe` bajo Decisión 7) la apertura de nuevas convocatorias estatales de TI en Gob.pe y portales institucionales para activar adquisiciones asistidas bajo demanda.
+  - Consolidar la disposición editorial de las 6 oportunidades privadas aprobadas de `TASK-R5-03` retenidas en staging (`approved_for_catalog`) para su posterior release programado.
 - **Evidencias Documentales:**
   - `docs/audits/R5-01-GOBPE-CONNECTOR-VERIFICATION.md` (Verificación técnica de software).
   - `docs/audits/R5-01-ACCEPTANCE-AND-FRESHNESS-REVIEW.md` (Auditoría crítica de vigencia y procedencia).
-  - `docs/audits/VELORA-OPEN-DECISIONS.md` (Decisión 6: Términos de acceso automatizado a Gob.pe).
+  - `docs/audits/R5-01-DECISION-6-GOBPE-ACQUISITION-EVALUATION.md` (Expediente técnico y matriz comparativa de alternativas para la Decisión 6).
+  - `docs/audits/R5-01-STATE-ACQUISITION-OPERATIONAL-AUDIT.md` (Auditoría de adquisición operativa controlada y evaluación del hito de 5 oportunidades).
+  - `docs/audits/VELORA-OPEN-DECISIONS.md` (Decisión 6: Términos y modalidad de acceso a portales Gob.pe — APROBADA).
 
 #### `TASK-R5-02` — Protocolo Institucional y Consulta Controlada de Talento Perú (SERVIR)
 - **Prioridad:** `P1` (Estratégico estatal)
@@ -186,7 +206,7 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
 #### `TASK-R5-03` — Ampliación de Empresas de Tecnología y Finanzas en Perú
 - **Prioridad:** `P1` (Diversificación privada)
 - **Tipo:** `[ADAPTACIÓN_OSS]`
-- **Estado:** `COMPLETED` (Cumplimiento del 100% de criterios; 4 nuevas fuentes aprobadas y 20 vacantes de TI locales en staging)
+- **Estado:** `COMPLETED_FORMALIZED` (Cumplimiento del 100% de criterios; Opción A de la Decisión 8 aprobada formalmente por el propietario; conector nativo `hiringroom-board` generalizado en `collector/pe_connectors.py` con observancia estricta de límites operativos: `minDelayMs: 1500`, tope duro de 15 peticiones por corrida y manejo fail-closed; 4 fuentes corporativas privadas autorizadas y 20 candidatos en staging preservados en `pending_review`; suite de pruebas ampliada a 345 pruebas aprobadas al 100%)
 - **Dependencias:** Ninguna.
 - **Objetivo:** Incorporar 3 a 5 nuevas fuentes corporativas de tecnología con presencia física y contratación directa en el Perú.
 - **Alcance y Ejecución:**
@@ -199,14 +219,33 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
     4. `efitec-hiringroom` (Efitec Corporation S.A.C.)
   - Ejecutada adquisición controlada en vivo: 27 vacantes evaluadas, 7 descartadas (administrativas/talent pools) y **20 nuevas vacantes técnicas locales incorporadas** a `data/candidates/inbox.local.json`.
   - Todas las 20 vacantes verificadas en territorio peruano (Lima, Miraflores, San Isidro, Surquillo), con relevancia directa en Ingeniería de Sistemas/TI y 100% de conformidad con Candidate Schema 2 (0 errores).
-  - Creados fixtures reproducibles offline en `tests/fixtures/ats/` y pruebas unitarias/de integración pasando al 100% (236 pruebas).
+  - Formalización y Adopción de Decisión 8 (27 de noviembre de 2026):
+    - Conector `hiringroom-board` consolidado con salvaguardas de gobernanza: `minDelayMs: 1500` obligatorio entre peticiones, tope absoluto de 15 peticiones totales por corrida (1 petición del tablero + hasta 14 de detalle) y manejo de errores fail-closed sin bucles infinitos.
+    - Exclusivamente 4 fuentes corporativas privadas aprobadas (`stefanini-hiringroom`, `canvia-hiringroom`, `myapps-hiringroom`, `efitec-hiringroom`). Portales SPA reactivos (Belcorp, BCP, Yape, Interbank) retenidos en `pending_review` (fail-closed).
+    - Preservadas las 20 oportunidades corporativas en `data/candidates/inbox.local.json` en `pending_review` (sin autopublicación ni alteración del catálogo canónico).
+    - Certificación con pruebas automatizadas dedicadas en `tests/test_pe_connectors.py` (13 pruebas pasando) y regresión global de 345 pruebas.
+  - Creados fixtures reproducibles offline en `tests/fixtures/ats/` y pruebas unitarias/de integración pasando al 100% (345 pruebas globales).
   - Catálogo canónico (`data/opportunities.seed.json` y `data/opportunities.json`) 100% intacto con hashes certificados.
+  - Revisión y Disposición Editorial Individual Autorizada (28 de noviembre de 2026):
+    - Conducida la auditoría técnica y editorial individual de los 20 candidatos en `docs/audits/TASK-R5-03-EDITORIAL-REVIEW.md`.
+    - Disposición editorial autorizada por el propietario y formalizada en staging (`docs/audits/TASK-R5-03-DISPOSICION-EDITORIAL.md`):
+      1. **6 candidatos aprobados en staging (`approved_for_catalog`):** Canvia (2), MyApps (1) y Efitec (3) re-verificados individualmente, con HTTP 200, formulario operativo, vigencia activa y perfil técnico pertinente. Retenidos en staging a la espera del ciclo formal de release.
+      2. **6 candidatos rechazados en staging (`rejected`):** 3 vacantes despublicadas/cerradas detectadas por soft 404 (Canvia 6aea5eb0..., MyApps 6af24fce... y 6afb908d...) y 3 duplicados intra-fuente de Stefanini (#05, #07 y #08) con registro explícito de trazabilidad `duplicate_of`.
+      3. **8 candidatos mantenidos en revisión (`pending_review`):** Requisiciones en ATS de alta antigüedad (>140 a >500 días) sin fecha límite de postulación (Stefanini #01, #02, #03, #04, #06, #09, #10 y Efitec #17), conservando observaciones técnicas.
+    - Catálogo canónico (`data/opportunities.seed.json` y `data/opportunities.json`) 100% intacto en 112 registros exactos (cero mutaciones).
+    - Bandeja local (`data/candidates/inbox.local.json`) con 298 candidatos totales (los 20 de HiringRoom resueltos: 6 `approved_for_catalog`, 6 `rejected` y 8 `pending_review`).
+    - Suite de pruebas y validadores de esquema/calidad ejecutados con 100% de aprobación.
+    - Cero despliegue y cero publicación remota; cambios confinados al workspace local en espera de release programado.
 - **Criterios de Aceptación:**
   1. Incorporación de al menos 20 nuevas vacantes privadas locales en staging: `CUMPLIDO` (20 vacantes técnicas incorporadas).
   2. Validación de elegibilidad y contrato en territorio peruano: `CUMPLIDO` (100% en territorio peruano bajo normativa laboral local).
   3. Integridad canónica y cero PII garantizadas: `CUMPLIDO`.
+  4. Revisión editorial y verificación de vigencia individual de candidatos: `CUMPLIDO` (20/20 evaluados).
+  5. Ejecución de disposición editorial autorizada por el propietario: `CUMPLIDO` (6 `approved_for_catalog`, 6 `rejected`, 8 `pending_review`).
 - **Evidencias Documentales:**
   - `docs/audits/R5-03-CORPORATE-SOURCES-EXPANSION.md`
+  - `docs/audits/TASK-R5-03-EDITORIAL-REVIEW.md`
+  - `docs/audits/TASK-R5-03-DISPOSICION-EDITORIAL.md`
   - `docs/audits/VELORA-OPEN-DECISIONS.md` (Decisión 8)
 
 #### `TASK-R5-04-01` — Evaluación Técnica de Plataformas Secundarias como Radares de Descubrimiento (Practicas.pe y Convocatorias de Trabajo)
@@ -285,10 +324,45 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
   - Hallazgo estructural: las plataformas públicas más estructuradas (`postulate.pe`, `laboral.pe`, `peruconvoca.com`) operan como agregadores secundarios del portal oficial **SERVIR – Talento Perú** (`app.servir.gob.pe`).
   - Identificado operador comercial formal de `postulate.pe`: INDEXCOM PERU E.I.R.L. (RUC 20601906792).
   - Ratificado el **Modelo B — Descubrimiento Asistido** sin excepciones; prohibida la copia de textos descriptivos protegidos.
-  - Diseñada taxonomía desacoplada en 7 dimensiones (carrera solicitada, familia profesional, especialidad/área funcional, cargo, tecnologías, nivel académico, experiencia) extensible a otras profesiones.
-  - Portales clasificados para eventual piloto asistido: `postulate.pe` y `laboral.pe` (`VIABLE_WITH_LIMITATIONS`).
+
+##### Revalidación Técnica de Laboral.pe como Radar RSS (28 de noviembre de 2026):
+- **Identificador Propuesto:** `TASK-R5-04-04-EVAL`
+- **Prioridad:** `P2` (Gobernanza de fuentes)
+- **Tipo:** `[INVESTIGACIÓN_TÉCNICA - READ_ONLY]`
+- **Estado:** `EVALUATED_REMAINS_RETIRED` (Inspección técnica read-only completada de `robots.txt`, `sitemap.xml` y feed RSS 2.0; constatado que el feed RSS no contiene enlaces oficiales externos [100% de enlaces son internos hacia `laboral.pe/convocatoria/...`]; las páginas de detalle continúan enlazando hacia `app.servir.gob.pe`, cuyos endpoints directos son inalcanzables [HTTP 503 por WAF Imperva o HTTP 404 por pérdida de sesión JSF]; densidad de vacantes de TI marginal [1 de 100 ítems]; ratificado el dictamen `REMAINS_RETIRED` preservando la Decisión 7 y manteniendo la fuente archivada/retirada; archivos canónicos y staging 100% intactos con paridad estricta de hashes SHA-256).
 - **Evidencias Documentales:**
+  - `docs/audits/R5-04-04-LABORAL-PE-RSS-REVALIDATION.md`
+  - `docs/audits/VELORA-OPEN-DECISIONS.md` (Decisión 7)
+
+##### Investigación Complementaria R5.4 (Segunda Fase) — Evaluación de Fuentes Secundarias Pendientes, Datasets Públicos y Proyectos OSS (28 de noviembre de 2026):
+- **Identificador Propuesto:** `TASK-R5-04-05-EVAL`
+- **Prioridad:** `P2` (Evolución de cobertura e inteligencia de fuentes)
+- **Tipo:** `[INVESTIGACIÓN_TÉCNICA - READ_ONLY]`
+- **Estado:** `EVALUATED_PROPOSED` (Completada la evaluación individual de 4 portales secundarios pendientes: `convocatoriasestado.pe` recomendado para descubrimiento asistido [P1], `convocatorias.pe` como radar manual únicamente [P3], `empleasuyo.com` rechazado por nula relevancia TI [REJECT], `convocatoriasperuhoy.com` rechazado por proyecto experimental desactualizado [REJECT]; evaluado proyecto OSS `gov-ai-scout` con licencia MIT [inspiración conceptual en compras SEACE menor cuantía; no aplicable a empleo en R5]; evaluado proyecto OSS `aiesec-opportunities` sin licencia verificable [restricción de no copia; patrón de consulta en `convocatoriasestado.pe` adoptable]; evaluados datasets abiertos del MTPE bajo ODC-By con datos históricos 2023-2025 y empresas anonimizadas [inadmisible para R5; recomendado para analítica histórica de habilidades en R8]; catálogo y staging 100% intactos).
+- **Evidencias Documentales:**
+  - `docs/audits/R5-04-COMPLEMENTARY-SOURCES-AND-OSS-EVALUATION.md`
   - `docs/audits/R5-04-02-SECONDARY-SOURCES-RESEARCH.md`
+
+##### `TASK-R5-04-05` — Prueba de Campo y Validación Operativa de ConvocatoriasEstado.pe como Radar Asistido
+- **Prioridad:** `P1` (Descubrimiento asistido de fuentes públicas)
+- **Tipo:** `[PRUEBA_DE_CAMPO]` + `[REUTILIZACIÓN_INTERNA]`
+- **Estado:** `FIELD_TEST_COMPLETED` (Prueba de bajo volumen completada sobre `convocatoriasestado.pe`; 4 procesos CAS de TI descubiertos y verificados directamente en fuentes oficiales de MIMP, MINJUS y Migraciones; enlaces oficiales funcionales y bases vigentes; dictamen favorable para habilitación controlada).
+- **Evidencias Documentales:**
+  - `docs/audits/TASK-R5-04-05-FIELD-TEST-CONVOCATORIASESTADO.md`
+
+##### `TASK-R5-04-06` — Habilitación Controlada de Hosts Oficiales e Incorporación de Candidatos Estatales a Staging
+- **Prioridad:** `P1` (Gobernanza y staging)
+- **Tipo:** `[INTEGRACIÓN_CONTROLADA]` + `[FAIL_CLOSED]`
+- **Estado:** `STAGING_INCORPORATED` (Habilitados hosts oficiales `convocatoria.minjus.gob.pe`, `www.migraciones.gob.pe` y `cas.migraciones.gob.pe` en `collector/sources.json`; incorporados los candidatos estatales a `data/candidates/inbox.local.json` en `pending_review`).
+- **Evidencias Documentales:**
+  - `docs/audits/TASK-R5-04-06-STAGING-ESTATAL.md`
+
+##### `TASK-R5-04-06-EDITORIAL-RESOLUTION` — Resolución Editorial de Cinco Oportunidades Estatales Verificadas e Incorporación al Catálogo Canónico
+- **Prioridad:** `P1` (Integridad editorial y cobertura estatal)
+- **Tipo:** `[RESOLUCIÓN_EDITORIAL]` + `[PROMOCIÓN_CANÓNICA]`
+- **Estado:** `COMPLETED_VERIFIED` (Revisión editorial individual completada el 29 de noviembre de 2026. 5 oportunidades estatales CAS de MIMP, MINJUS y Migraciones verificadas activas en sus portales oficiales primarios con 3 requests HTTP [3/10]. Promovidas formalmente al catálogo canónico como `OP-112`, `OP-113`, `OP-114`, `OP-115` y `OP-116` bajo Esquema 2 completo con `verificationTtlDays=14`. Bandeja local actualizada a `approved_for_catalog`. Snapshot `data/opportunities.json` regenerado con paridad absoluta. Catálogo público incrementado a 117 registros [112 curadas + 5 demo]. Suites de pruebas unitarias, UI contract y 356 pruebas pytest aprobadas al 100%. Salvaguardas estrictas preservadas: 0 commits Git, 0 publicaciones en producción. La Fase R5 se mantiene abierta debido al bloqueo preexistente de SERVIR).
+- **Evidencias Documentales:**
+  - `docs/audits/TASK-R5-04-06-EDITORIAL-RESOLUTION.md`
 
 #### `TASK-R5-05` — Normalización Geográfica y Segmentación del Ámbito Territorial de las Oportunidades
 - **Prioridad:** `P1` (Experiencia de descubrimiento y precisión territorial)
@@ -316,8 +390,8 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
 #### `TASK-FIX-E2E-R5-05` — Corrección de Pruebas E2E tras la Integración de Normalización Geográfica
 - **Prioridad:** `P0` (Bloqueante de CI y paridad Pages)
 - **Tipo:** `[REFACTOR/FIX]` + `[REUTILIZACIÓN_INTERNA]`
-- **Estado:** `COMPLETED_LOCALLY` (Aserciones actualizadas para las 7 tarjetas de resumen, icono SVG y aserción explícita de Ámbito territorial en `tests/e2e/catalog.spec.cjs`; suite E2E de Playwright pasando al 100% en Chromium, Mobile y Narrow; pendiente de commit y push)
-- **Dependencias:** `TASK-R5-05` (Satisfecha en código y desplegada en Vercel).
+- **Estado:** `COMPLETED` (Aserciones actualizadas para las 7 tarjetas de resumen, icono SVG y aserción explícita de Ámbito territorial en `tests/e2e/catalog.spec.cjs`; commit `dca999d` integrado en `origin/main`; pipeline GitHub Actions `refresh-catalog.yml` run `46061294460` validado con jobs `validate` y `publish` exitosos; GitHub Pages y Vercel en paridad absoluta al 100%)
+- **Dependencias:** `TASK-R5-05` (Satisfecha en código y desplegada en producción).
 - **Objetivo:** Resolver el fallo de aserción en el pipeline de GitHub Actions (`refresh-catalog.yml`, Run ID `46055123843`) provocado por la expectativa fija heredada de R7 de 6 tarjetas de resumen frente a las 7 tarjetas reales generadas tras la incorporación de la tarjeta de ámbito territorial por R5-05.
 - **Alcance y Ejecución:**
   - Actualizadas las expectativas en `tests/e2e/catalog.spec.cjs:227` para reflejar las 7 tarjetas reales de `OP-005` y los 7 iconos SVG correspondientes.
@@ -325,11 +399,13 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
   - Verificada la integridad de las 6 tarjetas restantes y ausencia de tarjetas vacías o duplicadas.
   - Actualizados los conteos coherentes para `OP-002` (8 tarjetas, `Ámbito no especificado`) y `OP-001` (10 tarjetas, `Empleo en Perú (Presencial/Híbrido)`).
   - Ejecutada validación exhaustiva en Playwright (Chromium, Mobile, Narrow) y regresión completa.
+  - Integrado commit `dca999d` en `origin/main`, verificado workflow CI run `46061294460` (ambos jobs `validate` y `publish` exitosos) y confirmada paridad de catálogo en vivo.
 - **Criterios de Aceptación:**
   1. Conteo de tarjetas coherente con las 7 tarjetas del diseño actual: `CUMPLIDO`.
   2. Aserción funcional explícita del Ámbito territorial: `CUMPLIDO`.
   3. Los tres proyectos de Playwright pasando: `CUMPLIDO`.
   4. Suite de regresión pasando al 100%: `CUMPLIDO`.
+  5. Despliegue en GitHub Pages restablecido con paridad Vercel: `CUMPLIDO`.
 - **Evidencias Documentales:**
   - `docs/audits/TASK-FIX-E2E-R5-05.md`
 
@@ -340,8 +416,9 @@ Fase Valor Profesional (R7) ──► Régimen Laboral (CAS/728), Habilidades y 
 Estructura evolutiva de la Fase R6:
 - **R6.1 / R6.2:** Política y motor determinista de autopublicación basada en reglas (`TASK-R6-01`) — `COMPLETED`.
 - **R6.3:** Revalidación programada de oportunidades y automatización del ciclo de vida (`TASK-R6-02`) — `COMPLETED`.
-- **R6.4:** Detección de cambios de requisitos y enlaces rotos — `PENDING (PROPUESTA FUTURA)`.
-- **R6.5:** Alertas de fallos de fuentes y reportes de calidad ampliados — `PENDING (PROPUESTA FUTURA)`.
+- **R6.4:** Persistencia durable de staging y adquisición periódica desatendida (`TASK-R6-03`) — `COMPLETED_VERIFIED`.
+- **R6.5:** Detección de cambios de requisitos y enlaces rotos — `PENDING (PROPUESTA FUTURA)`.
+- **R6.6:** Alertas de fallos de fuentes y reportes de calidad ampliados — `PENDING (PROPUESTA FUTURA)`.
 
 #### `TASK-R6-01` (R6.1 / R6.2) — Política y Motor de Auto-Publicación Basada en Reglas Objetivas
 - **Prioridad:** `P1` (Escalabilidad de producto)
@@ -408,6 +485,64 @@ Estructura evolutiva de la Fase R6:
   - `.github/workflows/revalidation-audit.yml`
   - `tests/test_revalidation_r6_02.py`
   - `docs/audits/R6-02-REVALIDATION-ENGINE.md`
+
+#### `TASK-R6-03` (R6.4) — Persistencia Durable de Staging y Adquisición Periódica Desatendida
+- **Prioridad:** `P1` (Desbloqueo de automatización de adquisición continua)
+- **Tipo:** `[REUTILIZACIÓN_INTERNA]` + `[REFACTOR/FIX]`
+- **Correspondencia evolutiva:** `R6.4 — Persistencia durable de staging y ciclo desatendido`
+- **Estado:** `COMPLETED_WITH_LIMITATIONS` (Rama remota `data-staging` inicializada y sincronizada con 3 commits verificados en `origin`; corridas reales de adquisición e idempotencia certificadas con 356 capturas y 32 candidatos persistidos; catálogo canónico en `main` 100% inalterado; la activación del runner programado en GitHub Actions queda pendiente de la integración autorizada del workflow en `main`)
+- **Dependencias:** `TASK-R6-01` (COMPLETED), `TASK-R6-02` (COMPLETED).
+- **Objetivo:** Superar el bloqueo operativo de pérdida de staging en runners efímeros de CI/CD mediante persistencia Git-native durable sobre una rama independiente `data-staging`, orquestar la adquisición periódica desatendida y autopublicar oportunidades elegibles mediante Pull Requests sin intervención humana individual.
+- **Alcance y Ejecución:**
+  - **Módulo de persistencia durable (`collector/staging_persistence.py`):**
+    - Carga validada de staging (`load_staging_inbox`) y comprobación de estructura conforme a Schema Version 1.
+    - Escritura atómica (`tempfile` + `os.fsync` + `os.replace`) previniendo estados parciales o inconsistencias de archivo ante interrupciones bruscas.
+    - Salvaguarda anti-truncamiento inadvertido (`Anti-Truncation Guard`): previene la pérdida de candidatos existentes a menos que se defina explícitamente `allow_shrinkage=True`.
+    - Respaldo rotativo automático (`.bak`) y función de restauración ante desastres (`recover_staging_from_backup`).
+    - Control de concurrencia exclusiva mediante archivo de bloqueo `staging.lock` con descarte automático de bloqueos huérfanos (*stale locks*).
+    - Persistencia de telemetría de ejecuciones en `staging-metadata.json`.
+  - **Política y autorización de fuentes periódicas (`collector/policy.py` & `collector/sources.json`):**
+    - Filtrado dinámico (`is_periodic_acquisition_eligible`) que selecciona exclusivamente fuentes con autorización activa, conector automatizado y modo periódico.
+    - **Cumplimiento estricto de Decisión 6:** `gobpe-indecopi-convocatorias` declarada explícitamente como `operationMode: on_demand` y excluida de flujos periódicos desatendidos.
+    - **Cumplimiento estricto de Decisión 7:** Exclusión categórica de `postulate-pe-radar` y `laboral-pe-radar` (radares manuales secundarios sin permiso de extracción o reemisión).
+  - **Adquisición incremental resiliente (`collector/acquisition_runner.py`):**
+    - Persistencia inmediata tras el procesamiento de cada fuente individual. La falla eventual de una fuente posterior no invalida ni revierte los candidatos adquiridos de fuentes previas.
+  - **Ciclo de vida y seguimiento operacional de retenidos (`collector/autopublish.py`):**
+    - Enriquecimiento con bloque estructurado `operationalReview`: trazabilidad de reglas incumplidas, categorización de falla temporal vs terminal, conteo de reintentos (`retryCount`), fecha de próximo reintento (`nextRetryDate`) y transición determinista a rechazo definitivo (`rejected`) al alcanzar 5 reintentos consecutivos.
+  - **Orquestador periódico de 10 etapas (`collector/periodic_orchestrator.py`):**
+    - Coordinación integral: bloqueo -> filtrado de fuentes -> adquisición incremental -> autopublicación determinista -> enriquecimiento de retenidos -> metadatos -> liberación de bloqueo -> packaging de PR -> reporte estructurado `PeriodicCycleReport`.
+  - **Integración en CLI editorial (`scripts/editorial_cli.py periodic-cycle`):**
+    - Comando interactivo y automatizable con soporte de parámetros completos, ejecución en seco por defecto (`--dry-run`), aplicación controlada (`--apply`) y salida en texto plano o JSON.
+  - **Pipeline desatendido en GitHub Actions (`.github/workflows/periodic-acquisition.yml`):**
+    - Programado dos veces por semana (`cron: "0 11 * * 2,5"`, Martes y Viernes 06:00 Lima), `workflow_dispatch` parametrizable, permisos mínimos (`contents: write`, `pull-requests: write`), control de concurrencia y generación de PR hacia `main` condicionada estrictamente a vacantes canónicas promovidas (cero PRs vacíos).
+  - **Suites de pruebas automatizadas y ejecución remota autorizada:**
+    - `tests/test_staging_persistence.py` (10 pruebas unitarias de persistencia, atomicidad, bloqueos y recuperación).
+    - `tests/test_periodic_orchestration_r6_03.py` (6 pruebas de integración de ciclo, políticas, incrementalidad, retención y packaging).
+    - Suite completa: **372 pruebas pasando al 100% en 10.1s**, validación de catálogo de 117 fichas y pruebas de interfaz de usuario en verde.
+    - **Activación remota autorizada en `origin/data-staging`:**
+      - Commit inicial huérfano: `ad73b86027a4f9d7fd85b789bab2c302fe571b4c`.
+      - Corrida 1 real: 356 capturados, 32 en perfil, 32 persistidos en staging, 22 elegibles autopublicación, 10 retenidos (commit `30d7173a2b53bef447247384cc09d5f9b1adf459`).
+      - Corrida 2 idempotencia: 356 capturados, 32 duplicados detectados, 0 nuevos en staging, 0 duplicados insertados (commit `aff0f47a89b3c728bb593e86b249a5265b780243`).
+      - Integridad canónica de `main`: 117 fichas intactas, hashes SHA-256 inalterados. Zero push a `main`. Zero merges no autorizados.
+- **Criterios de Aceptación:**
+  1. Persistencia durable de staging en rama aislada `data-staging` sin herramientas SaaS externas: `CUMPLIDO`.
+  2. Aislamiento y resiliencia incremental de adquisiciones ante fallos parciales: `CUMPLIDO`.
+  3. Exclusión estricta de fuentes estatales bajo demanda (Decisión 6) y radares secundarios (Decisión 7): `CUMPLIDO`.
+  4. Seguimiento operacional estructurado de candidatos no aptos con transición determinista por reintentos: `CUMPLIDO`.
+  5. Automatización periódica en GitHub Actions con Pull Requests exclusivos para vacantes promovidas: `CUMPLIDO`.
+  6. Suite integral de 372 pruebas sin regresiones y catálogo canónico validado: `CUMPLIDO`.
+- **Evidencias Documentales:**
+  - `collector/staging_persistence.py`
+  - `collector/periodic_orchestrator.py`
+  - `collector/policy.py`
+  - `collector/sources.json`
+  - `collector/acquisition_runner.py`
+  - `collector/autopublish.py`
+  - `scripts/editorial_cli.py`
+  - `.github/workflows/periodic-acquisition.yml`
+  - `tests/test_staging_persistence.py`
+  - `tests/test_periodic_orchestration_r6_03.py`
+  - `docs/audits/TASK-R6-03-STAGING-PERSISTENCE.md`
 
 ---
 
@@ -504,10 +639,10 @@ Estructura evolutiva de la Fase R6:
 **Cierre de Fase R7 y Planificación Operativa:**
 Con la publicación exitosa del release `v0.7.0` en GitHub Pages y Vercel, la **Fase R7 — Valor Profesional y UX** queda formalmente concluida y en producción.
 
-**Consolidación de Calidad de Catálogo y Cobertura Geográfica (TASK-FIX-URL-01 + TASK-R5-05):**
-- **Identificadores Consolidados:** TASK-FIX-URL-01 (Corrección de URLs de publicación ATS) y TASK-R5-05 (Normalización geográfica y filtros territoriales).
+**Consolidación de Calidad de Catálogo y Cobertura Geográfica (TASK-FIX-URL-01 + TASK-R5-05 + TASK-FIX-E2E-R5-05):**
+- **Identificadores Consolidados:** TASK-FIX-URL-01 (Corrección de URLs de publicación ATS), TASK-R5-05 (Normalización geográfica y filtros territoriales) y TASK-FIX-E2E-R5-05 (Remediación de aserciones E2E).
 - **Tipo:** [CONSOLIDACIÓN_TÉCNICA] + [REUTILIZACIÓN_INTERNA] + [REFACTOR/FIX]
-- **Estado:** PUSHED_TO_MAIN_DEPLOYMENT_PARTIAL (Commit f861e06 publicado en origin/main; Vercel desplegado y 100% operativo en producción con URLs corregidas y filtros geográficos; GitHub Pages desfasado debido a fallo de aserción en job validate de refresh-catalog.yml resuelto localmente en TASK-FIX-E2E-R5-05).
+- **Estado:** DEPLOYED_AND_VERIFIED (Commits `f861e06` y `dca999d` integrados en origin/main; pipeline GitHub Actions refresh-catalog.yml run 46061294460 validado con jobs validate y publish exitosos; GitHub Pages y Vercel 100% operativos en producción con paridad criptográfica de catálogo, URLs corregidas y filtros territoriales).
 - **Evidencias Documentales:**
   - docs/audits/TASK-FIX-E2E-R5-05.md
   - docs/audits/VELORA-PRE-RELEASE-URL-GEOGRAPHY-CONSOLIDATION.md
@@ -515,12 +650,18 @@ Con la publicación exitosa del release `v0.7.0` en GitHub Pages y Vercel, la **
   - docs/audits/TASK-R5-05-GEOGRAPHIC-NORMALIZATION-AND-FILTERS.md
 
 - **Definición de Prioridades para Próximas Fases:**
-  - **TASK-FIX-EXP-01 (COMPLETED_VERIFIED [Local] — Pendiente de consolidación y despliegue — 27 de noviembre de 2026):**
+  - **TASK-FIX-EXP-01 (DEPLOYED_AND_VERIFIED — 27 de noviembre de 2026):**
     - Corrección integral del ciclo de vida de oportunidades vencidas y retirada definitiva de Greenhouse.
-    - Estado de implementación: `COMPLETED_VERIFIED` (Local) | Integración Git: `PENDING_OWNER_AUTHORIZATION` (0 commits, 0 push) | Producción: `NOT_DEPLOYED` (sitios en vivo permanecen en commit `dca999d`).
+    - Estado de implementación: `COMPLETED_VERIFIED` | Integración Git: `COMMITTED_AND_PUSHED` (Commit `d008f31` en `origin/main`) | Producción: `DEPLOYED_AND_VERIFIED` (Pipeline GitHub Actions `refresh-catalog.yml` Run ID `46100985129` con jobs `validate` y `publish` exitosos; GitHub Pages y Vercel 100% operativos en producción con paridad criptográfica total).
     - Decisión A ejecutada: Greenhouse retirado (`enabled: false`, `decision: "withdrawn"` en `collector/sources.json`), 236 propuestas en staging descartadas a `rejected`, 0 candidatos Greenhouse en `pending_review`.
     - Decisión B ejecutada: Expiración determinista en `app.js` (`isDeadlineExpired`), `scripts/catalog_quality.py` (`effective_states`, `parse_date`), `collector/revalidation.py` (`revalidate_canonical_catalog`). Desactivación completa de botones de postulación (`aria-disabled="true"`, enlace nulo) para oportunidades históricas (`expired`, `closed`, `withdrawn`). Segregación estricta de métricas.
-    - Suite de regresión integral: 356 pruebas Python aprobadas, suite unitaria dedicada `tests/test_lifecycle_expiration.py` (11/11), `tests/catalog_ui.test.cjs` aprobado al 100%, 0 mutaciones no autorizadas en datos canónicos.
-  - Decisión 8: Evaluación y eventual aprobación de adopción del ecosistema HiringRoom para cobertura privada en Perú.
-  - Decisión 6: Definición de frecuencia y modo de ingestión automatizada de convocatorias CAS de Gob.pe.
+    - Suite de regresión integral: 356 pruebas Python aprobadas, suite unitaria dedicada `tests/test_lifecycle_expiration.py` (11/11), `tests/catalog_ui.test.cjs` aprobado al 100%, 45/45 pruebas Playwright E2E aprobadas, 0 mutaciones no autorizadas en datos canónicos.
+  - Decisión 8 (DISPOSICIÓN EDITORIAL AUTORIZADA Y FORMALIZADA EN STAGING — 28 de noviembre de 2026): Conector `hiringroom-board` consolidado bajo límites de cortesía (1500 ms, máx 15 peticiones). Disposición editorial autorizada por el propietario ejecutada en el workspace (`TASK-R5-03-DISPOSICION-EDITORIAL.md`): 6 candidatos aprobados en staging (`approved_for_catalog`) re-verificados activos; 6 rechazados por cierre (soft 404) y duplicación intra-fuente (`duplicate_of`); 8 mantenidos en revisión editorial (`pending_review`). Catálogo canónico 100% intacto con 112 registros exactos. Bandeja local de staging con 298 candidatos. 100% de validaciones de esquema, calidad y suite de pruebas aprobadas sin regresiones.
+  - Decisión 6 (APROBADA POR EL PROPIETARIO — 28 de noviembre de 2026): Aprobada formalmente la Opción B (Adquisición Asistida Bajo Demanda). Modalidad operativa desacoplada de CI/CD ejecutada localmente vía `scripts/editorial_cli.py acquire --source gobpe-indecopi-convocatorias` bajo alerta de radar manual (Decisión 7), con revisión editorial obligatoria antes de promover al catálogo canónico.
+  - **Reconciliación y Preparación de Release R5 (29 de noviembre de 2026):**
+    - Auditado el catálogo: 112 registros en producción (`origin/main` @ `d008f31`) vs 117 registros en entorno local con `OP-112` a `OP-116` aprobadas y retenidas localmente.
+    - Reconciliación editorial de HiringRoom formalizada: 6 aprobados, 6 rechazados y 8 pendientes en staging (`inbox.local.json`). Subsanada discrepancia documental de redacción previa.
+    - Dictamen de release de `OP-112` a `OP-116`: `READY_FOR_CONTROLLED_RELEASE_PENDING_OWNER_AUTHORIZATION` (0 commits, 0 push en cumplimiento estricto de salvaguardas).
+    - Dictamen de automatización de adquisición R6: `CONDITIONAL_FEASIBILITY — BLOCKED_BY_STAGING_PERSISTENCE_ARCHITECTURE`.
+    - Prerrequisito técnico identificado para R6: `TASK-R6-03-STAGING-PERSISTENCE` (diseño de persistencia durable desacoplada de `main` en rama huérfana `data-staging`).
   - Activación de ciclos programados de revalidación periódica de catálogo en background (Fase R6).

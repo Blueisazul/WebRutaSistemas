@@ -49,7 +49,18 @@ from collector.dedup import (
     normalize_text,
 )
 from collector.evidence import verify_candidates_evidence
-from collector.policy import find_source, load_source_registry
+from collector.policy import find_source, get_periodic_sources, load_source_registry
+from collector.staging_persistence import (
+    StagingCorruptionError,
+    StagingLockError,
+    StagingPersistenceError,
+    StagingTruncationError,
+    load_staging_inbox,
+    load_staging_metadata,
+    save_staging_inbox,
+    save_staging_metadata,
+    staging_lock,
+)
 from validate_candidates import validate_payload
 
 LIMA_TIMEZONE = timezone(timedelta(hours=-5))
@@ -212,19 +223,8 @@ def filter_candidate_for_target_profile(
 
 def _load_existing_inbox_data(inbox_path: Path) -> tuple[dict, list[dict], set[str], set[str], set[str]]:
     """Loads existing inbox payload and builds lookup sets for deduplication."""
-    if not inbox_path.exists():
-        inbox_payload = {"schemaVersion": 1, "candidates": []}
-        return inbox_payload, [], set(), set(), set()
-
-    try:
-        data = json.loads(inbox_path.read_text(encoding="utf-8"))
-    except Exception as err:
-        raise ValueError(f"No se pudo cargar la bandeja de staging '{inbox_path}': {err}")
-
-    if not isinstance(data, dict) or not isinstance(data.get("candidates"), list):
-        raise ValueError(f"Formato inválido de bandeja en '{inbox_path}': se requiere schemaVersion=1 y lista 'candidates'")
-
-    candidates = data["candidates"]
+    data = load_staging_inbox(inbox_path)
+    candidates = data.get("candidates", [])
     existing_ids: set[str] = set()
     existing_primary_keys: set[str] = set()
     existing_employer_refs: set[str] = set()
@@ -282,8 +282,52 @@ def run_pilot_acquisition(
     as_of: date | None = None,
     dry_run: bool = False,
     override_sources_registry: dict | None = None,
+    incremental: bool = True,
+    metadata_path: Path | None = None,
+    periodic_only: bool = False,
 ) -> AcquisitionReport:
-    """Executes a controlled, reproducible multisource acquisition run."""
+    """Executes a controlled, reproducible multisource acquisition run with failure isolation and incremental persistence."""
+    if not dry_run and inbox_path.exists():
+        with staging_lock(inbox_path):
+            return _execute_acquisition_run(
+                source_ids=source_ids,
+                inbox_path=inbox_path,
+                seed_path=seed_path,
+                fixtures_dir=fixtures_dir,
+                as_of=as_of,
+                dry_run=dry_run,
+                override_sources_registry=override_sources_registry,
+                incremental=incremental,
+                metadata_path=metadata_path,
+                periodic_only=periodic_only,
+            )
+    return _execute_acquisition_run(
+        source_ids=source_ids,
+        inbox_path=inbox_path,
+        seed_path=seed_path,
+        fixtures_dir=fixtures_dir,
+        as_of=as_of,
+        dry_run=dry_run,
+        override_sources_registry=override_sources_registry,
+        incremental=incremental,
+        metadata_path=metadata_path,
+        periodic_only=periodic_only,
+    )
+
+
+def _execute_acquisition_run(
+    *,
+    source_ids: list[str] | None,
+    inbox_path: Path,
+    seed_path: Path,
+    fixtures_dir: Path | None,
+    as_of: date | None,
+    dry_run: bool,
+    override_sources_registry: dict | None,
+    incremental: bool,
+    metadata_path: Path | None,
+    periodic_only: bool,
+) -> AcquisitionReport:
     now_dt = datetime.now(LIMA_TIMEZONE)
     as_of_date = as_of or now_dt.date()
     captured_at_str = now_dt.isoformat(timespec="seconds")
@@ -299,6 +343,8 @@ def run_pilot_acquisition(
             if not found:
                 raise ValueError(f"La fuente solicitada '{sid}' no existe en collector/sources.json")
             target_sources.append(found)
+    elif periodic_only:
+        target_sources = get_periodic_sources(registry)
     else:
         # Select all enabled pilot sources
         target_sources = [
@@ -343,6 +389,7 @@ def run_pilot_acquisition(
 
         try:
             raw_candidates: list[dict] = []
+            source_new_candidates: list[dict] = []
 
             # Check if offline fixture is available
             fixture_loaded = False
@@ -499,12 +546,54 @@ def run_pilot_acquisition(
 
                 # Candidate is genuinely new!
                 summary.new_candidates += 1
+                source_new_candidates.append(cand)
                 new_candidates_all.append(cand)
                 run_batch_ids.add(c_id)
                 if s_key:
                     run_batch_pks.add(s_key)
 
             summary.status = "success"
+
+            # TASK-R6-03-B: Incremental persistence per completed source
+            if source_new_candidates and incremental and not dry_run:
+                try:
+                    intermediate_candidates = existing_candidates + source_new_candidates
+                    val_errs, _ = validate_payload(
+                        {"schemaVersion": 1, "candidates": intermediate_candidates},
+                        sources=registry,
+                        today=as_of_date,
+                    )
+                    ev_reports = verify_candidates_evidence(
+                        source_new_candidates,
+                        sources=registry,
+                        as_of=as_of_date,
+                    )
+                    ev_invalid = any(r.structural_status == "STRUCTURAL_INVALID" for r in ev_reports)
+                    if not val_errs and not ev_invalid:
+                        existing_candidates.extend(source_new_candidates)
+                        inbox_payload["candidates"] = existing_candidates
+                        save_staging_inbox(inbox_path, inbox_payload, create_backup=True)
+
+                        # Update metadata
+                        meta_file = metadata_path or (inbox_path.parent / "staging-metadata.json")
+                        meta = load_staging_metadata(meta_file)
+                        meta["lastRunAt"] = captured_at_str
+                        meta["totalRuns"] = int(meta.get("totalRuns", 0)) + 1
+                        meta["sources"][s_id] = {
+                            "lastQueriedAt": captured_at_str,
+                            "lastStatus": "success",
+                            "captured": summary.captured,
+                            "filteredIn": summary.filtered_in,
+                            "duplicates": summary.duplicates,
+                            "newCandidates": summary.new_candidates,
+                        }
+                        save_staging_metadata(meta_file, meta)
+                    else:
+                        summary.status = "failed"
+                        summary.error = f"Validación incremental fallida: {'; '.join(val_errs)}"
+                except Exception as save_err:
+                    summary.status = "failed"
+                    summary.error = f"Error al persistir incrementalmente: {save_err}"
 
         except Exception as err:
             summary.status = "failed"
@@ -516,7 +605,7 @@ def run_pilot_acquisition(
     sources_failed = sum(1 for s in source_summaries if s.status == "failed")
 
     # 5. Full validation of combined staging candidates
-    combined_candidates = existing_candidates + new_candidates_all
+    combined_candidates = existing_candidates if incremental else (existing_candidates + new_candidates_all)
     validation_payload = {
         "schemaVersion": 1,
         "candidates": combined_candidates,
@@ -542,10 +631,10 @@ def run_pilot_acquisition(
                 val_errors.extend(rep.errors)
                 validation_passed = False
 
-    # 7. Safe atomic staging persistence (never writes to canonical files)
-    if validation_passed and not dry_run and new_candidates_all:
+    # 7. Safe atomic staging persistence for batch (non-incremental) mode
+    if validation_passed and not dry_run and new_candidates_all and not incremental:
         inbox_payload["candidates"] = combined_candidates
-        _atomic_write_json(inbox_path, inbox_payload)
+        save_staging_inbox(inbox_path, inbox_payload, create_backup=True)
 
     return AcquisitionReport(
         timestamp=captured_at_str,

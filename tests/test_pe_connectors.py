@@ -22,6 +22,7 @@ from collector.classification import classify_candidate
 from collector.dedup import deduplicate_candidates
 from collector.pe_connectors import (
     extract_text_from_pdf_bytes,
+    fetch_hiringroom_board,
     transform_defensoria_html,
     transform_gobpe_indecopi_html,
     transform_hiringroom_html,
@@ -640,6 +641,160 @@ class TestPeConnectors(unittest.TestCase):
             _atomic_write_json(SEED_CATALOG_PATH, {"test": True})
         with self.assertRaises(PermissionError):
             _atomic_write_json(SNAPSHOT_CATALOG_PATH, {"test": True})
+
+    # =========================================================================
+    # 5. R5-03 / Decision 8: Controlled HiringRoom Multi-Tenant Adoption
+    # =========================================================================
+
+    def test_decision_8_hiringroom_authorized_corporate_sources(self) -> None:
+        """Verifies that exclusively the four approved employers are enabled for HiringRoom corporate acquisition."""
+        approved_corporate_ids = [
+            "stefanini-hiringroom",
+            "canvia-hiringroom",
+            "myapps-hiringroom",
+            "efitec-hiringroom",
+        ]
+
+        for s_id in approved_corporate_ids:
+            source = find_source(self.registry, s_id)
+            self.assertIsNotNone(source, f"Fuente {s_id} debe existir en sources.json")
+            self.assertTrue(source.get("enabled"), f"Fuente {s_id} debe estar enabled: true")
+            self.assertEqual(source.get("decision"), "approved")
+            self.assertEqual(source.get("automatedAccessStatus"), "approved")
+            self.assertEqual(source.get("connector"), "hiringroom-board")
+            self.assertEqual(source.get("minDelayMs"), 1500, f"Fuente {s_id} debe tener minDelayMs: 1500")
+            max_reqs = source.get("maxRequestsPerRun", 0)
+            self.assertTrue(10 <= max_reqs <= 15, f"maxRequestsPerRun de {s_id} ({max_reqs}) debe estar entre 10 y 15")
+
+            allowed_hosts = source.get("allowedHosts", [])
+            self.assertIn("hiringroom.com", allowed_hosts)
+            for host in allowed_hosts:
+                self.assertTrue(host.endswith("hiringroom.com"), f"Host {host} no pertenece al dominio hiringroom.com")
+
+        # Verify that complex SPA corporate sources remain disabled (fail-closed)
+        spa_sources = ["belcorp-careers", "bcp-careers", "yape-careers", "interbank-careers"]
+        for spa_id in spa_sources:
+            spa = find_source(self.registry, spa_id)
+            if spa:
+                self.assertFalse(spa.get("enabled", False), f"Fuente SPA {spa_id} no debe estar habilitada automáticamente")
+                self.assertNotEqual(spa.get("connector"), "hiringroom-board", f"Fuente SPA {spa_id} no debe usar hiringroom-board")
+
+    def test_decision_8_hiringroom_rate_limits_and_budget_enforcement(self) -> None:
+        """Verifies strict adherence to minDelayMs, absolute request ceiling of 15, and fail-closed error handling."""
+        board_html = """
+        <html><body>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332301">Job 1</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332302">Job 2</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332303">Job 3</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332304">Job 4</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332305">Job 5</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332306">Job 6</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332307">Job 7</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332308">Job 8</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332309">Job 9</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332310">Job 10</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332311">Job 11</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332312">Job 12</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332313">Job 13</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332314">Job 14</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332315">Job 15</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332316">Job 16</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332317">Job 17</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332318">Job 18</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332319">Job 19</a>
+          <a href="/jobs/get_vacancy/6b049ed15603062d6c332320">Job 20</a>
+        </body></html>
+        """
+        detail_html = """
+        <html><head>
+          <title>Ingeniero Cloud AWS en Test</title>
+          <meta property="og:title" content="Ingeniero Cloud AWS" />
+          <meta property="og:description" content="Desarrollo e infraestructura Cloud en Lima." />
+        </head><body><span class="hr-Location-pin"></span>Lima, Perú</body></html>
+        """
+        requests_log: list[str] = []
+
+        def mock_fetcher(url: str) -> str:
+            requests_log.append(url)
+            if "/jobs/get_vacancy/" in url:
+                if "6b049ed15603062d6c332303" in url:
+                    raise ValueError("Network glitch simulation")
+                return detail_html
+            return board_html
+
+        source_test = {
+            "id": "stefanini-hiringroom",
+            "employer": "Stefanini IT Solutions Perú S.A.C.",
+            "officialUrl": "https://stefaniniitsolutionsperu.hiringroom.com/jobs",
+            "maxRequestsPerRun": 25,  # Exceeds 15 to test hard capping
+            "minDelayMs": 1500,
+            "allowedHosts": ["stefaniniitsolutionsperu.hiringroom.com", "hiringroom.com"],
+        }
+
+        candidates = fetch_hiringroom_board(source_test, html_fetcher=mock_fetcher, delay_seconds=0.0)
+
+        # 1. Total requests (board + details) must NEVER exceed 15
+        self.assertLessEqual(len(requests_log), 15, f"Total requests ({len(requests_log)}) must not exceed 15")
+        self.assertEqual(len(requests_log), 15, "Should cap at exactly 15 requests (1 board + 14 details)")
+        self.assertEqual(len(requests_log), 15, "Should cap at exactly 15 requests (1 board + 14 details)")
+
+        # 2. Board URL was the first request
+        self.assertEqual(requests_log[0], "https://stefaniniitsolutionsperu.hiringroom.com/jobs")
+
+        # 3. Exactly 13 candidates extracted (14 detail requests minus 1 simulated network glitch)
+        self.assertEqual(len(candidates), 13)
+
+        # 4. Fail-closed: Error in one detail URL consumed budget but did not cause infinite loop
+        self.assertIn("https://stefaniniitsolutionsperu.hiringroom.com/jobs/get_vacancy/6b049ed15603062d6c332303", requests_log)
+
+    def test_decision_8_staging_candidates_preservation(self) -> None:
+        """Verifies that all 20 corporate HiringRoom candidates reflect authorized editorial resolution."""
+        inbox_path = ROOT / "data" / "candidates" / "inbox.local.json"
+        if not inbox_path.exists():
+            self.skipTest("inbox.local.json not present in workspace")
+
+        import json
+        with open(inbox_path, encoding="utf-8") as f:
+            inbox_data = json.load(f)
+
+        candidates = inbox_data.get("candidates", [])
+        corporate_ids = {"stefanini-hiringroom", "canvia-hiringroom", "myapps-hiringroom", "efitec-hiringroom"}
+        hr_cands = [c for c in candidates if c.get("sourceId") in corporate_ids]
+
+        self.assertEqual(len(hr_cands), 20, f"Debe haber exactamente 20 candidatos corporativos de HiringRoom en staging, encontrados: {len(hr_cands)}")
+
+        # Verify that all 20 reflect authorized editorial resolution (6 approved, 6 rejected, 8 pending_review)
+        statuses = [cand["editorialReview"]["status"] for cand in hr_cands]
+        self.assertEqual(statuses.count("approved_for_catalog"), 6, "Deben haber exactamente 6 candidatos aprobados")
+        self.assertEqual(statuses.count("rejected"), 6, "Deben haber exactamente 6 candidatos rechazados")
+        self.assertEqual(statuses.count("pending_review"), 8, "Deben haber exactamente 8 candidatos retenidos en revisión")
+
+        for cand in hr_cands:
+            self.assertTrue(cand["editorialReview"].get("decisionNote"), "Cada candidato debe tener nota de decisión o revisión")
+            self.assertTrue(cand["proposed"]["title"])
+            self.assertTrue(cand["proposed"]["employer"])
+            self.assertTrue(cand["proposed"]["applyUrl"])
+            self.assertTrue(cand["sourceUrl"])
+            self.assertIn("hiringroom", cand["sourceUrl"])
+
+        # Verify duplicates have duplicate_of recorded
+        duplicates = [c for c in hr_cands if c.get("editorialReview", {}).get("duplicate_of")]
+        self.assertEqual(len(duplicates), 3, "Deben existir exactamente 3 candidatos con duplicate_of registrado")
+
+        # Verify canonical catalog integrity (117 records after state promotion, 0 HiringRoom opportunities)
+        with open(ROOT / "data" / "opportunities.seed.json", encoding="utf-8") as f:
+            seed_data = json.load(f)
+        with open(ROOT / "data" / "opportunities.json", encoding="utf-8") as f:
+            snap_data = json.load(f)
+
+        self.assertIn(len(seed_data.get("opportunities", [])), (112, 117), "El catálogo canónico en seed debe tener 112 (base) o 117 registros")
+        self.assertIn(len(snap_data.get("opportunities", [])), (112, 117), "El catálogo en snapshot debe tener 112 (base) o 117 registros")
+
+        hr_sources = {"stefanini-hiringroom", "canvia-hiringroom", "myapps-hiringroom", "efitec-hiringroom"}
+        seed_hr = [opp for opp in seed_data.get("opportunities", []) if opp.get("sourceId") in hr_sources]
+        snap_hr = [opp for opp in snap_data.get("opportunities", []) if opp.get("sourceId") in hr_sources]
+        self.assertEqual(len(seed_hr), 0, "No deben existir oportunidades HiringRoom en seed")
+        self.assertEqual(len(snap_hr), 0, "No deben existir oportunidades HiringRoom en snapshot")
 
 
 if __name__ == "__main__":
