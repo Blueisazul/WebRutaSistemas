@@ -417,6 +417,7 @@ Estructura evolutiva de la Fase R6:
 - **R6.1 / R6.2:** Política y motor determinista de autopublicación basada en reglas (`TASK-R6-01`) — `COMPLETED`.
 - **R6.3:** Revalidación programada de oportunidades y automatización del ciclo de vida (`TASK-R6-02`) — `COMPLETED`.
 - **R6.4:** Persistencia durable de staging y adquisición periódica desatendida (`TASK-R6-03`) — `COMPLETED_VERIFIED`.
+- **R6.5:** Validación operativa de adquisición periódica desatendida (`TASK-R6-03-OPS-VALIDATION`) — `READY_FOR_OWNER_APPROVAL` (Corrección local validada, revisión independiente completada con dictamen favorable; catálogo canónico intacto con 112 fichas; publicación remota pendiente, primera ejecución remota dry_run pendiente y primera ejecución programada desatendida del martes 1 de diciembre de 2026 pendiente de autorización del propietario).
 - **R6.5:** Detección de cambios de requisitos y enlaces rotos — `PENDING (PROPUESTA FUTURA)`.
 - **R6.6:** Alertas de fallos de fuentes y reportes de calidad ampliados — `PENDING (PROPUESTA FUTURA)`.
 
@@ -543,6 +544,28 @@ Estructura evolutiva de la Fase R6:
   - `tests/test_staging_persistence.py`
   - `tests/test_periodic_orchestration_r6_03.py`
   - `docs/audits/TASK-R6-03-STAGING-PERSISTENCE.md`
+
+#### `TASK-R6-03-OPS-VALIDATION` (R6.5) — Certificación Operativa de Adquisición Periódica y Primera Ejecución Desatendida
+- **Prioridad:** `P1` (Validación operativa de automatización)
+- **Tipo:** `[AUDITORÍA_TÉCNICA]` + `[REUTILIZACIÓN_INTERNA]` + `[REFACTOR/FIX]`
+- **Correspondencia evolutiva:** `R6.5 — Validación operativa en CI/CD y telemetría de periodicidad`
+- **Estado:** `READY_FOR_OWNER_APPROVAL` (Corrección local validada al 100% con PyYAML, pruebas de seguridad de inputs, 16 pruebas específicas de R6-03 y 372 pruebas globales; revisión técnica independiente completada satisfactoriamente; triggers `schedule` y `workflow_dispatch` validados en estructura; catálogo canónico intacto con 112 fichas; publicación remota en `main` pendiente, primera ejecución remota `dry_run` pendiente y primera ejecución programada desatendida del martes 1 de diciembre de 2026 pendiente de autorización del propietario)
+- **Dependencias:** `TASK-R6-03` (COMPLETED).
+- **Objetivo:** Verificar en GitHub Actions la ejecución operacional del ciclo desatendido, la activación de los disparadores (`schedule` y `workflow_dispatch`) y la consistencia remota de `data-staging`.
+- **Hallazgos y Corrección Implementada:**
+  - `origin/main` actualizado con el merge commit `197696a45b0ed71d3c4dfdd2c3189d3e2d25f5a6`.
+  - Integridad canónica verificada criptográficamente: `data/opportunities.seed.json` (blob `52e14f41...`) y `data/opportunities.json` (blob `dac5d117...`) permanecen estrictamente inalterados en 112 fichas.
+  - Rama `data-staging` preservada intacta en commit `aff0f47a89b3c728bb593e86b249a5265b780243`.
+  - Causa raíz diagnosticada: En `.github/workflows/periodic-acquisition.yml`, la rutina de validación de `INPUT_SOURCE` contenía un bloque de Python multilínea sin sangría en las columnas 111-117, lo que rompía la directiva escalar `run: |` en YAML (`ScannerError`).
+  - Como consecuencia, el motor de GitHub Actions descartaba el registro del evento `workflow_dispatch` (HTTP 422) y bloqueaba la programación del cron `0 11 * * 2,5`.
+  - **Corrección Local Aplicada:** Se compactó la validación de `INPUT_SOURCE` en una sola línea segura (`python -c "import json, sys; reg = json.load(open('collector/sources.json', 'r', encoding='utf-8')); sys.exit(0 if sys.argv[1] in {s['id'] for s in reg.get('sources', [])} else 1)" "$INPUT_SOURCE"`).
+  - Validada la estructura completa del workflow con PyYAML: nombre, triggers `['schedule', 'workflow_dispatch']`, cron `['0 11 * * 2,5']`, inputs y pasos analizados con éxito.
+  - Ejecutadas pruebas locales: 16/16 R6-03 aprobadas, 372/372 suite global aprobadas, contratos UI y validación de catálogo superadas sin regresiones.
+  - En estricto cumplimiento de los límites operativos, no se realizaron commits ni pushes a `main`. La publicación remota queda lista para autorización del propietario.
+- **Evidencias Documentales:**
+  - `docs/audits/TASK-R6-03-OPS-VALIDATION.md`
+  - `docs/audits/TASK-R6-03-FINAL-HARDENING-AND-MERGE-REPORT.md`
+
 
 ---
 

@@ -107,15 +107,7 @@ jobs:
 
           # 2. Validate INPUT_SOURCE if provided (must match authorized source IDs in registry)
           if [ -n "$INPUT_SOURCE" ]; then
-            if ! python -c "
-import json, sys
-src = sys.argv[1]
-with open('collector/sources.json', 'r', encoding='utf-8') as f:
-    reg = json.load(f)
-valid_ids = {s['id'] for s in reg.get('sources', [])}
-if src not in valid_ids:
-    sys.exit(1)
-" "$INPUT_SOURCE"; then
+            if ! python -c "import json, sys; reg = json.load(open('collector/sources.json', 'r', encoding='utf-8')); sys.exit(0 if sys.argv[1] in {s['id'] for s in reg.get('sources', [])} else 1)" "$INPUT_SOURCE"; then
               echo "ERROR DE SEGURIDAD/VALIDACIÓN: Parámetro source no autorizado o no reconocido: '$INPUT_SOURCE'" >&2
               exit 1
             fi
