@@ -7,7 +7,7 @@
 - **Fase:** R6 — Automatización de Adquisición y Verificación (`R6.5`)
 - **Tarea:** `TASK-R6-03-OPS-VALIDATION`
 - **Prioridad:** P1
-- **Dictamen Final:** **`READY_FOR_OWNER_APPROVAL`**
+- **Dictamen Final:** **`COMPLETED_WITH_LIMITATIONS`** (Publicación autorizada en `origin/main` commit `fb47a1850d3c127ee90a871588343469f3b43255` y validación remota manual en dry-run exitosa en Run ID `46354384927`; primera ejecución programada real del martes 1 de diciembre de 2026 pendiente de observación y certificación final).
 
 ---
 
@@ -16,9 +16,9 @@
 | Referencia Git | Identificador / Hash | Descripción |
 |---|---|---|
 | **Rama Local Actual** | `main` | Espacio de trabajo activo |
-| **HEAD Local** | `d008f31d0ae33218f98937fde49c0d6afe5c737f` | Baseline local previo a la integración remota de PR #3 |
-| **HEAD Remoto `origin/main`** | `197696a45b0ed71d3c4dfdd2c3189d3e2d25f5a6` | Merge commit del PR #3 (`feat(r6): integrate durable periodic acquisition workflow...`) |
-| **HEAD Remoto `origin/data-staging`** | `aff0f47a89b3c728bb593e86b249a5265b780243` | Rama huérfana de staging con 32 candidatos históricos |
+| **Commit Previo de Fusión R6-03** | `197696a45b0ed71d3c4dfdd2c3189d3e2d25f5a6` | Merge commit del PR #3 |
+| **HEAD Local y Remoto `origin/main`** | `fb47a1850d3c127ee90a871588343469f3b43255` | Commit de corrección YAML publicado con autorización del propietario |
+| **HEAD Remoto `origin/data-staging`** | `aff0f47a89b3c728bb593e86b249a5265b780243` | Rama huérfana de staging con 32 candidatos históricos (intacta) |
 | **URL de Origen Remoto** | `https://github.com/Blueisazul/WebRutaSistemas.git` | Repositorio oficial en GitHub |
 
 ---
@@ -146,31 +146,27 @@ Se realizaron pruebas independientes sobre la rutina de validación de entradas 
 
 ### 10. Dictamen Final
 
-## **`READY_FOR_OWNER_APPROVAL`**
+## **`COMPLETED_WITH_LIMITATIONS`**
 
-El parche local es mínimo, seguro, respeta plenamente la arquitectura *OSS-First*, no introduce dependencias externas, preserva el catálogo canónico con 112 registros y deja el workflow en condiciones operativas óptimas.
+El parche local de corrección de indentación YAML fue verificado, aprobado y publicado en `origin/main` en el commit `fb47a1850d3c127ee90a871588343469f3b43255` bajo autorización expresa del propietario. GitHub Actions reconoció formalmente el workflow `Unattended Periodic Acquisition & Autopublication (TASK-R6-03)` [ID: `434953656`], y la validación manual remota en simulación (`dry_run=true`) se completó de manera exitosa en el Run ID `46354384927`.
 
 ---
 
-### 11. Resumen del Cambio a Publicar y Operaciones Pendientes de Autorización
+### 11. Registro de Operaciones Ejecutadas y Estado Final
 
-#### Cambio que se publicará:
-- Corrección de la sangría YAML en `.github/workflows/periodic-acquisition.yml` mediante compactación de la comprobación Python de `INPUT_SOURCE`.
-- Actualización de reportes de auditoría y roadmap documentando el estado `PATCH_READY_FOR_OWNER_REVIEW`.
-
-#### Operaciones que requieren autorización del propietario:
-El propietario debe autorizar expresamente y ejecutar (o delegar) los siguientes comandos:
-
-```bash
-# 1. Registrar y empujar el parche correctivo a main
-git add .github/workflows/periodic-acquisition.yml docs/roadmap/VELORA-MASTER-ROADMAP.md docs/audits/TASK-R6-03-OPS-VALIDATION.md TASK-R6-03-OPS-VALIDATION.md TASK-R6-03-OPS-VALIDATION-OWNER-REVIEW.md
-git commit -m "fix(ci): fix yaml indentation in periodic acquisition workflow (TASK-R6-03-OPS-VALIDATION)"
-git push origin main
-
-# 2. Ejecutar la primera validación remota desatendida en modo simulación (dry-run)
-gh workflow run periodic-acquisition.yml -f dry_run=true
-
-# 3. Monitorear la ejecución del workflow
-gh run watch
-```
-*(Ninguna de estas operaciones fue ejecutada durante esta revisión).*
+#### Operaciones ejecutadas bajo autorización expresa del propietario:
+1. **Commit del parche revisado:**
+   - Commit SHA: `fb47a1850d3c127ee90a871588343469f3b43255`.
+   - Mensaje: `fix(ci): fix yaml indentation in periodic acquisition workflow (TASK-R6-03-OPS-VALIDATION)`.
+2. **Push a la rama principal:**
+   - `git push origin main` completado satisfactoriamente sin rebase destructivo ni force push.
+   - `origin/main` verificado en `fb47a1850d3c127ee90a871588343469f3b43255`.
+3. **Validación remota manual en dry-run:**
+   - Comando ejecutado: `gh workflow run periodic-acquisition.yml -f dry_run=true`.
+   - Run ID generado: `46354384927` (https://github.com/Blueisazul/WebRutaSistemas/actions/runs/46354384927).
+   - Resultado: `completed` / `success` en 1m 23s.
+   - 9 fuentes evaluadas (356 capturados, 32 filtrados, 0 promovidos, 10 retenidos en staging).
+   - Salvaguardas confirmadas: Cero mutaciones en `data-staging` (paso omitido), cero mutaciones en catálogo canónico (paso omitido), cero PRs creados.
+   - Artefacto generado: `periodic-acquisition-reports.zip` (ID `15346749851`).
+4. **Condición pendiente de certificación final:**
+   - La primera ejecución periódica automática por cron desatendida tendrá lugar el **martes 1 de diciembre de 2026 a las 11:00 UTC (06:00 AM hora de Lima)**. La tarea queda certificada como `COMPLETED_WITH_LIMITATIONS` hasta la observación de dicha ejecución.
