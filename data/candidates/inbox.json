@@ -243,15 +243,15 @@
         "laborRegimeExplanation": "Clasificado como Práctica Preprofesional bajo el marco de la Ley N° 28518 para estudiantes de educación superior."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Colisión en el lote evaluado: URL de postulación duplicada con candidato CAND-ositran-convocatorias-029-2026.",
         "failedRules": [
           "rule5_deduplication"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -347,15 +347,15 @@
         "laborRegimeExplanation": "Clasificado como Práctica Profesional bajo el marco de la Ley N° 28518 y Ley N° 31396 para egresados o bachilleres."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Colisión en el lote evaluado: URL de postulación duplicada con candidato CAND-ositran-convocatorias-029-2026.",
         "failedRules": [
           "rule5_deduplication"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -451,15 +451,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -555,15 +555,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -659,15 +659,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -763,15 +763,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -867,15 +867,15 @@
         "laborRegimeExplanation": "Clasificado como CAS por referencia normativa al D. Leg. 1057 en el título o descripción de la oportunidad."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -971,15 +971,15 @@
         "laborRegimeExplanation": "Clasificado como CAS por referencia normativa al D. Leg. 1057 en el título o descripción de la oportunidad."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -1075,15 +1075,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -1179,15 +1179,15 @@
         "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
       },
       "operationalReview": {
-        "evaluatedAt": "2026-12-02T03:36:32-05:00",
+        "evaluatedAt": "2026-12-04T14:40:30-05:00",
         "retentionReason": "Vigencia no verificable: no posee fecha límite futura válida ni confirmación activa de ATS dentro de TTL.",
         "failedRules": [
           "rule6_validity_and_traceability"
         ],
         "isTerminal": false,
-        "retryCount": 3,
+        "retryCount": 4,
         "maxRetries": 5,
-        "nextRetryDate": "2026-12-05",
+        "nextRetryDate": "2026-12-07",
         "lastEvaluation": "RETAINED_PENDING"
       }
     },
@@ -4230,6 +4230,296 @@
         "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bcloud\\b).",
         "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
         "experienceReason": "Título contiene identificador de nivel senior o de liderazgo (patrón: \\bsenior\\b).",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-utp-hiringroom-campus-6b12d16349fe3",
+      "sourceId": "utp-hiringroom-campus",
+      "sourceUrl": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+      "capturedAt": "2026-12-04T14:39:14-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Docente de Ingeniería de Software",
+        "employer": "SENATI",
+        "publisher": "Portal Institucional de Empleo UTP (HiringRoom)",
+        "externalReference": "6b12d16349fe3",
+        "applyUrl": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+        "publishedAt": "2026-12-04",
+        "deadline": "2027-01-03",
+        "location": "Arequipa, Arequipa, Peru",
+        "mode": null,
+        "opportunityType": "Tiempo completo",
+        "salary": null,
+        "benefits": null,
+        "requirements": null
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "publishedAt",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "deadline",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-12-04T14:40:30-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-112 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'utp-hiringroom-campus' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "utp-hiringroom-campus",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'utp.hiringroomcampus.com'.",
+            "details": {
+              "applyUrl": "https://utp.hiringroomcampus.com/jobs/docente-de-ingenieria-de-software-6b12d16349fe3",
+              "host": "utp.hiringroomcampus.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoftware\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Arequipa, Arequipa, Peru",
+              "mode": ""
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (FECHA_LIMITE_FUTURA). Capturado: 2026-12-04.",
+            "details": {
+              "validityType": "FECHA_LIMITE_FUTURA",
+              "deadline": "2027-01-03",
+              "capturedAt": "2026-12-04T14:39:14-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsoftware\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
+        "isStagingEligible": true,
+        "laborRegime": "UNSPECIFIED",
+        "laborRegimeCertainty": "UNSPECIFIED",
+        "laborRegimeExplanation": "Modalidad de contratación no precisada en la convocatoria oficial; requiere consultar bases o contrato."
+      }
+    },
+    {
+      "candidateId": "CAND-canvia-hiringroom-6b108f4f9639f4c01a343ea6",
+      "sourceId": "canvia-hiringroom",
+      "sourceUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+      "capturedAt": "2026-12-04T14:39:14-05:00",
+      "captureMethod": "manual",
+      "proposed": {
+        "title": "Administrador de sistemas Windows",
+        "employer": "Canvia",
+        "publisher": "Portal de Empleo Canvia (HiringRoom)",
+        "externalReference": "CANVIA-HIRINGROOM-6b108f4f9639f4c01a343ea6",
+        "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+        "publishedAt": null,
+        "deadline": null,
+        "location": "Lima, Perú",
+        "mode": "Híbrido",
+        "opportunityType": "Empleo",
+        "salary": null,
+        "benefits": null,
+        "requirements": "¿Qué desafíos tendrás? Atender y resolver incidentes y requerimientos relacionados con plataformas Windows Server, mediante herramientas de gestión de tickets y"
+      },
+      "fieldEvidence": [
+        {
+          "field": "title",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "employer",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "publisher",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "externalReference",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "applyUrl",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "location",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "mode",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "opportunityType",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        },
+        {
+          "field": "requirements",
+          "url": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+          "observedAt": "2026-12-04T14:39:14-05:00"
+        }
+      ],
+      "editorialReview": {
+        "status": "approved_for_catalog",
+        "reviewer": "Autopublication Engine (TASK-R6-01)",
+        "reviewedAt": "2026-12-04T14:40:30-05:00",
+        "decisionNote": "Promovido automáticamente al catálogo canónico como OP-113 tras cumplir las 6 reglas objetivas de publicación (TASK-R6-01).",
+        "ruleEvaluations": {
+          "rule1_authorized_source": {
+            "ruleName": "rule1_authorized_source",
+            "passed": true,
+            "reason": "Fuente 'canvia-hiringroom' formalmente aprobada para adquisición y publicación automatizada.",
+            "details": {
+              "sourceId": "canvia-hiringroom",
+              "decision": "approved",
+              "automatedAccessStatus": "approved"
+            }
+          },
+          "rule2_secure_apply_url": {
+            "ruleName": "rule2_secure_apply_url",
+            "passed": true,
+            "reason": "URL de postulación HTTPS segura en host autorizado 'canvia.hiringroom.com'.",
+            "details": {
+              "applyUrl": "https://canvia.hiringroom.com/jobs/get_vacancy/6b108f4f9639f4c01a343ea6",
+              "host": "canvia.hiringroom.com"
+            }
+          },
+          "rule3_technical_classification": {
+            "ruleName": "rule3_technical_classification",
+            "passed": true,
+            "reason": "Clasificación técnica inequívoca DIRECT: Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b)..",
+            "details": {
+              "relevance": "DIRECT",
+              "experienceTier": "MID"
+            }
+          },
+          "rule4_peru_eligibility": {
+            "ruleName": "rule4_peru_eligibility",
+            "passed": true,
+            "reason": "Elegibilidad explícita para Perú confirmada: PERU_LOCAL (Sede u oficina presencial o híbrida situada en Perú.).",
+            "details": {
+              "geographicEligibility": "PERU_LOCAL",
+              "eligibility_type": "PERU_LOCAL",
+              "location": "Lima, Perú",
+              "mode": "Híbrido"
+            }
+          },
+          "rule5_deduplication": {
+            "ruleName": "rule5_deduplication",
+            "passed": true,
+            "reason": "Deduplicación limpia: cero colisiones exactas, de identificador o por firma.",
+            "details": {}
+          },
+          "rule6_validity_and_traceability": {
+            "ruleName": "rule6_validity_and_traceability",
+            "passed": true,
+            "reason": "Vigencia y trazabilidad verificadas (VACANTE_ATS_CONFIRMADA_ACTIVA). Capturado: 2026-12-04.",
+            "details": {
+              "validityType": "VACANTE_ATS_CONFIRMADA_ACTIVA",
+              "deadline": null,
+              "capturedAt": "2026-12-04T14:39:14-05:00",
+              "evidenceCount": 9
+            }
+          }
+        }
+      },
+      "classification": {
+        "relevance": "DIRECT",
+        "geographicEligibility": "PERU_LOCAL",
+        "experienceTier": "MID",
+        "relevanceReason": "Convocatoria directamente vinculada a desarrollo, ingeniería o computación (patrón: \\bsistemas\\b).",
+        "geographyReason": "Sede u oficina presencial o híbrida situada en Perú.",
+        "experienceReason": "Puesto profesional estándar sin prefijos restrictivos de nivel senior ni junior.",
         "isStagingEligible": true,
         "laborRegime": "UNSPECIFIED",
         "laborRegimeCertainty": "UNSPECIFIED",

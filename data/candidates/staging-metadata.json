@@ -27,12 +27,12 @@
       "newCandidates": 10
     },
     "canvia-hiringroom": {
-      "lastQueriedAt": "2026-11-29T13:12:41-05:00",
+      "lastQueriedAt": "2026-12-04T14:39:14-05:00",
       "lastStatus": "success",
-      "captured": 5,
-      "filteredIn": 4,
-      "duplicates": 0,
-      "newCandidates": 4
+      "captured": 6,
+      "filteredIn": 5,
+      "duplicates": 4,
+      "newCandidates": 1
     },
     "myapps-hiringroom": {
       "lastQueriedAt": "2026-11-29T13:12:41-05:00",
@@ -49,8 +49,16 @@
       "filteredIn": 4,
       "duplicates": 0,
       "newCandidates": 4
+    },
+    "utp-hiringroom-campus": {
+      "lastQueriedAt": "2026-12-04T14:39:14-05:00",
+      "lastStatus": "success",
+      "captured": 4,
+      "filteredIn": 1,
+      "duplicates": 0,
+      "newCandidates": 1
     }
   },
-  "lastRunAt": "2026-11-29T13:12:41-05:00",
-  "totalRuns": 6
+  "lastRunAt": "2026-12-04T14:39:14-05:00",
+  "totalRuns": 8
 }
